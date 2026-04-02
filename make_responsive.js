@@ -1,3 +1,8 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   UTILITY: RESPONSIVE AUTOMATION SCRIPT
+   Description: Automates the injection of hamburger menus and mobile nav drawers
+                into static HTML files for SibugNgari project.
+   ══════════════════════════════════════════════════════════════════════════════ */
 const fs = require('fs');
 const path = require('path');
 

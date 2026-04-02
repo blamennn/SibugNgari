@@ -1,297 +1,1046 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gallery - SIBUGNGARI</title>
+  <link rel="icon" type="image/png" href="Images/LOGO.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
-      --brown:   #7a3b10;
-      --gold:    #d4940a;
+      --brown: #7a3b10;
+      --gold: #d4940a;
       --gold-lt: #f0b429;
-      --dark:    #1a0d05;
-      --cream:   #f9f5f0;
-      --gray:    #f2ede8;
-      --text:    #1e1209;
-      --soft:    #6b5444;
+      --dark: #1a0d05;
+      --cream: #f9f5f0;
+      --gray: #f2ede8;
+      --text: #1e1209;
+      --soft: #6b5444;
+      --teal: #1a9a7a;
+      --teal-lt: #22b890;
+      --nav-h: 64px;
+      --input-bg: #E9DFC6;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Outfit', sans-serif; background: #fff; color: var(--text); overflow-x: hidden; }
-    a { text-decoration: none; }
-    img { max-width: 100%; display: block; }
 
-    /* ── NAVBAR ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #fff;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ══ NAVBAR ══ */
     .navbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-      height: 64px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 40px;
-      background: #1a0d05;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      height: var(--nav-h, 64px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px, 4vw, 40px);
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      box-shadow: none;
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
     }
-    .nav-logo { display: flex; align-items: center; gap: 10px; }
-    .nav-logo img { height: 36px; width: 36px; object-fit: contain; border-radius: 50%; }
-    .nav-brand { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 700; }
-    .nav-brand .s { color: var(--gold); }
-    .nav-brand .n { color: #fff; }
-    .nav-links { display: flex; align-items: center; gap: 2px; }
-    .nav-links a { font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.6); padding: 7px 14px; border-radius: 6px; transition: all .18s; text-transform: uppercase; letter-spacing: 0.1em; }
-    .nav-links a:hover, .nav-links a.active { color: var(--gold); background: transparent; }
-    .nav-links a.nav-contact { background: #719E5D; color: #fff; padding: 7px 20px; margin-left: 6px; border-radius: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-    .nav-links a.nav-contact:hover { background: #5c854a; color: #fff; }
 
-    /* ── PAGE BANNER ── */
-    .page-banner {
-      position: relative; height: 420px; margin-top: 64px;
-      display: flex; align-items: center; justify-content: center;
-      background: url('images/gallery-banner.jpg') center center / cover no-repeat;
+    /* Scrolled state — white navbar */
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+
+    .nav-logo img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 0;
+    }
+
+    .nav-brand {
+      font-family: sans-serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 700;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      line-height: 1;
+      transition: color 0.4s ease;
+    }
+
+    /* Transparent state — white/gold brand text */
+    .nav-brand .s {
+      color: var(--gold-lt);
+      transition: color 0.4s ease;
+    }
+
+    .nav-brand .n {
+      color: #fff;
+      transition: color 0.4s ease;
+    }
+
+    /* Scrolled state — dark brand text */
+    .navbar.scrolled .nav-brand .s {
+      color: var(--gold);
+    }
+
+    .navbar.scrolled .nav-brand .n {
+      color: var(--dark);
+    }
+
+    /* Desktop nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 7px 12px;
+      border-radius: 6px;
+      transition: all .3s ease;
+      white-space: nowrap;
+      min-height: 38px;
+      position: relative;
+      z-index: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Scrolled state — dark link text */
+    .navbar.scrolled .nav-links a {
+      color: #555;
+    }
+
+    .nav-links a:not(.moto-anchor)::before {
+      content: '';
+      position: absolute;
+      inset: 4px 6px;
+      border-radius: 999px;
+      background: #d4940a;
+      opacity: 0;
+      transform: scale(.72);
+      transition: transform .22s ease, opacity .22s ease, box-shadow .22s ease;
+      box-shadow: 0 8px 18px rgba(212, 148, 10, .32);
+      z-index: -1;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: transparent;
+    }
+
+    .nav-links a:not(.moto-anchor):hover::before,
+    .nav-links a:not(.moto-anchor).active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-links a.moto-anchor {
+      padding: 10px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      border: 0;
+      background-color: white;
+      box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: clamp(0.72rem, 1.1vw, 0.8rem);
+      font-weight: 600;
+      color: var(--text);
+      margin-left: 8px;
+      transition: all 0.5s ease;
+    }
+
+    .nav-links a.moto-anchor:hover {
+      letter-spacing: 3px;
+      background-color: var(--gold, #d4940a);
+      color: #fff;
+      box-shadow: rgba(212, 148, 10, 0.45) 0px 7px 29px 0px;
+    }
+
+    .nav-links a.moto-anchor:active {
+      letter-spacing: 3px;
+      background-color: var(--gold, #d4940a);
+      color: #fff;
+      box-shadow: rgba(212, 148, 10, 0) 0px 0px 0px 0px;
+      transform: translateY(4px);
+      transition: 100ms;
+    }
+
+    /* Hamburger button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+      border-radius: 6px;
+      transition: background .18s;
+    }
+
+    .hamburger:hover {
+      background: var(--gray);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s, background .4s ease;
+      transform-origin: center;
+    }
+
+    .navbar.scrolled .hamburger span {
+      background: var(--text);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 998;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      flex-direction: column;
+      padding: 16px;
+      gap: 4px;
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: transform .25s, opacity .25s;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      transition: background .18s;
+      position: relative;
+      z-index: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .mobile-nav a:not(.moto-anchor)::before {
+      content: '';
+      position: absolute;
+      inset: 6px 10px;
+      border-radius: 999px;
+      background: #d4940a;
+      opacity: 0;
+      transform: scale(.82);
+      transition: transform .22s ease, opacity .22s ease, box-shadow .22s ease;
+      box-shadow: 0 8px 18px rgba(212, 148, 10, .28);
+      z-index: -1;
+    }
+
+    .mobile-nav a:hover,
+    .mobile-nav a.active {
+      background: transparent;
+      color: #fff;
+    }
+
+    .mobile-nav a:not(.moto-anchor):hover::before,
+    .mobile-nav a:not(.moto-anchor).active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mobile-nav a.moto-anchor {
+      background: var(--teal);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 6px;
       text-align: center;
     }
+
+    .mobile-nav a.moto-anchor:hover {
+      background: var(--teal-lt);
+    }
+
+    /* Overlay when mobile menu open */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 997;
+      background: rgba(0, 0, 0, .3);
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-overlay.open {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+
+    /* ══ BUTTONS ══ */
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 28px;
+      border-radius: 4px;
+      transition: all .2s;
+      box-shadow: 0 4px 18px rgba(212, 148, 10, .3);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-lt);
+      color: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    /* ?? PAGE BANNER ?? */
+    .page-banner {
+      position: relative;
+      height: 420px;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url('Images/Stonehills.jpg') center center / cover no-repeat;
+      text-align: center;
+    }
+
     .banner-fb {
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, #0a0a1a 0%, #1a1a4a 55%, #3a3a8a 100%);
+      position: absolute;
+      inset: 0;
+      background: url('Images/Stonehills.jpg') center center / cover no-repeat;
     }
-    .banner-ov { position: absolute; inset: 0; background: rgba(5,5,20,0.65); }
-    .banner-cnt { position: relative; z-index: 2; padding: 0 24px; }
+
+    .banner-ov {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 7, 2, 0.62);
+    }
+
+    .banner-cnt {
+      position: relative;
+      z-index: 2;
+      padding: 64px 24px 0;
+    }
+
     .banner-eyebrow {
-      font-size: 0.75rem; letter-spacing: .22em; text-transform: uppercase;
-      color: var(--gold-lt); font-weight: 600; margin-bottom: 14px;
-      opacity: 0; animation: fadeUp .6s .2s forwards;
+      font-size: 0.75rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      font-weight: 600;
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp .6s .2s forwards;
     }
+
     .banner-title {
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700;
-      color: #fff; line-height: 1; margin-bottom: 16px;
-      opacity: 0; animation: fadeUp .6s .35s forwards;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp .6s .35s forwards;
     }
+
     .banner-sub {
-      color: rgba(255,255,255,.6); font-size: 1rem; font-weight: 300;
-      max-width: 520px; margin: 0 auto;
-      opacity: 0; animation: fadeUp .6s .5s forwards;
+      color: rgba(255, 255, 255, .6);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeUp .6s .5s forwards;
     }
+
+    /* Diagonal cut at bottom of banner */
     .banner-cut {
-      position: absolute; bottom: -1px; left: 0; right: 0;
-      height: 60px; background: #fff;
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: #fff;
       clip-path: polygon(0 100%, 100% 0, 100% 100%);
     }
-    @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
 
-    /* ── BUTTONS ── */
-    .btn-gold { display: inline-block; background: var(--gold); color: #fff; font-weight: 600; font-size: 0.9rem; padding: 13px 28px; border-radius: 4px; transition: all .2s; box-shadow: 0 4px 18px rgba(212,148,10,.3); }
-    .btn-gold:hover { background: var(--gold-lt); color: var(--dark); transform: translateY(-2px); }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
 
-    /* ── SECTIONS ── */
-    .sec { padding: 80px 40px; max-width: 1300px; margin: 0 auto; }
-    .sec-hdr { text-align: center; margin-bottom: 48px; }
-    .sec-label { font-size: 0.72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
-    .sec-title { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 14px; }
-    .sec-line { width: 48px; height: 3px; margin: 0 auto; background: linear-gradient(to right, var(--gold), var(--brown)); border-radius: 2px; }
-
-    /* ── FILTER TABS ── */
-    .filter-bar {
-      display: flex; justify-content: center;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 44px;
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
+    /* ══ SECTIONS ══ */
+    .sec {
+      padding: 80px 40px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .gallery-start {
+      padding-top: calc(var(--nav-h) + 32px);
+    }
+
+    .sec-hdr {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .sec-label {
+      font-size: 0.72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .sec-line {
+      width: 48px;
+      height: 3px;
+      margin: 0 auto;
+      background: linear-gradient(to right, var(--gold), var(--brown));
+      border-radius: 2px;
+    }
+
+    /* ══ FILTER TABS ══ */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
     .filter-btn {
-      padding: 9px 22px; border-radius: 30px;
-      border: 1.5px solid #ddd; background: #fff;
-      color: var(--soft); font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; transition: all .18s;
+      padding: 9px 22px;
+      border-radius: 30px;
+      border: 1.5px solid #ddd;
+      background: #fff;
+      color: var(--soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s;
       font-family: 'Outfit', sans-serif;
     }
-    .filter-btn:hover { border-color: var(--gold); color: var(--brown); }
-    .filter-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
 
-    /* ── MASONRY GALLERY GRID ── */
-    .gallery-grid {
-      columns: 3; column-gap: 18px;
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--brown);
     }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* ══ MASONRY GALLERY GRID ══ */
+    .gallery-grid {
+      columns: 3;
+      column-gap: 18px;
+    }
+
     .gal-item {
       break-inside: avoid;
       margin-bottom: 18px;
-      border-radius: 10px; overflow: hidden;
-      position: relative; cursor: pointer;
-      box-shadow: 0 4px 18px rgba(0,0,0,.1);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .1);
       transition: transform .25s, box-shadow .25s;
       background: #ddd;
       display: block;
     }
-    .gal-item:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 12px 36px rgba(0,0,0,.18); }
-    .gal-item:hover .gal-overlay { opacity: 1; }
-    .gal-item:hover .gal-info { transform: translateY(0); opacity: 1; }
+
+    .gal-item:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+    }
+
+    .gal-item:hover .gal-overlay {
+      opacity: 1;
+    }
+
+    .gal-item:hover .gal-info {
+      transform: translateY(0);
+      opacity: 1;
+    }
 
     /* Photo placeholder (shown when no real image) */
     .gal-placeholder {
-      width: 100%; display: flex; align-items: center; justify-content: center;
-      font-size: 0; color: transparent;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0;
+      color: transparent;
       background: linear-gradient(135deg, #c8a87a, #8B4513);
     }
-    .gal-placeholder.tall { height: 380px; }
-    .gal-placeholder.mid  { height: 260px; }
-    .gal-placeholder.short{ height: 200px; }
+
+    .gal-placeholder.tall {
+      height: 380px;
+    }
+
+    .gal-placeholder.mid {
+      height: 260px;
+    }
+
+    .gal-placeholder.short {
+      height: 200px;
+    }
 
     /* Real image */
     .gal-item img {
-      width: 100%; height: auto; display: block;
+      width: 100%;
+      height: auto;
+      display: block;
       transition: transform .35s;
     }
-    .gal-item:hover img { transform: scale(1.04); }
+
+    .gal-item:hover img {
+      transform: scale(1.04);
+    }
 
     /* Hover overlay */
     .gal-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(15,7,2,.85) 0%, rgba(15,7,2,.2) 50%, transparent 100%);
-      opacity: 0; transition: opacity .3s;
-    }
-    .gal-info {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 18px 18px 16px;
-      transform: translateY(8px); opacity: 0;
-      transition: all .3s;
-    }
-    .gal-tag {
-      display: inline-block; background: var(--gold); color: #fff;
-      font-size: 0.65rem; font-weight: 700; letter-spacing: .06em;
-      text-transform: uppercase; padding: 3px 9px; border-radius: 3px;
-      margin-bottom: 6px;
-    }
-    .gal-name {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.1rem; font-weight: 700; color: #fff;
-      line-height: 1.2;
-    }
-    .gal-zoom {
-      position: absolute; top: 14px; right: 14px;
-      width: 36px; height: 36px; border-radius: 50%;
-      background: rgba(255,255,255,.15); backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,.3);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem; color: #fff; opacity: 0;
-      transition: opacity .3s, background .2s;
-    }
-    .gal-item:hover .gal-zoom { opacity: 1; }
-    .gal-zoom:hover { background: rgba(255,255,255,.3); }
-
-    /* ── LIGHTBOX ── */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 9999;
-      background: rgba(10,5,2,.95); backdrop-filter: blur(8px);
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 7, 2, .85) 0%, rgba(15, 7, 2, .2) 50%, transparent 100%);
+      opacity: 0;
       transition: opacity .3s;
     }
-    .lightbox.open { opacity: 1; pointer-events: all; }
+
+    .gal-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 18px 18px 16px;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: all .3s;
+    }
+
+    .gal-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    .gal-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .gal-zoom {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .15);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, .3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #fff;
+      opacity: 0;
+      transition: opacity .3s, background .2s;
+    }
+
+    .gal-item:hover .gal-zoom {
+      opacity: 1;
+    }
+
+    .gal-zoom:hover {
+      background: rgba(255, 255, 255, .3);
+    }
+
+    /* ══ LIGHTBOX ══ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10, 5, 2, .95);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
     .lb-inner {
-      position: relative; max-width: 900px; width: 90%;
+      position: relative;
+      max-width: 900px;
+      width: 90%;
       animation: lbIn .3s ease;
     }
-    @keyframes lbIn { from { opacity:0; transform:scale(.95); } to { opacity:1; transform:scale(1); } }
+
+    @keyframes lbIn {
+      from {
+        opacity: 0;
+        transform: scale(.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
     .lb-img-wrap {
-      border-radius: 10px; overflow: hidden;
+      border-radius: 10px;
+      overflow: hidden;
       background: #222;
       min-height: 300px;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 8rem;
     }
-    .lb-img-wrap img { width: 100%; height: auto; display: block; max-height: 75vh; object-fit: contain; }
-    .lb-caption {
-      margin-top: 16px; text-align: center;
-    }
-    .lb-caption-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 3px 10px; border-radius: 3px; margin-bottom: 8px; }
-    .lb-caption-name { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
-    .lb-caption-loc { color: rgba(255,255,255,.45); font-size: 0.85rem; }
-    .lb-close {
-      position: absolute; top: -44px; right: 0;
-      width: 36px; height: 36px; border-radius: 50%;
-      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
-      color: #fff; font-size: 1.1rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: background .2s;
-    }
-    .lb-close:hover { background: rgba(255,255,255,.25); }
-    .lb-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 44px; height: 44px; border-radius: 50%;
-      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
-      color: #fff; font-size: 1.2rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: background .2s;
-    }
-    .lb-nav:hover { background: rgba(255,255,255,.25); }
-    .lb-prev { left: -60px; }
-    .lb-next { right: -60px; }
-    .lb-counter { position: absolute; top: -44px; left: 0; color: rgba(255,255,255,.4); font-size: 0.82rem; line-height: 36px; }
 
-    /* ── CTA BAND ── */
+    .lb-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 75vh;
+      object-fit: contain;
+    }
+
+    .lb-caption {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .lb-caption-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .lb-caption-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .lb-caption-loc {
+      color: rgba(255, 255, 255, .45);
+      font-size: 0.85rem;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+    }
+
+    .lb-close:hover {
+      background: rgba(255, 255, 255, .25);
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+    }
+
+    .lb-nav:hover {
+      background: rgba(255, 255, 255, .25);
+    }
+
+    .lb-prev {
+      left: -60px;
+    }
+
+    .lb-next {
+      right: -60px;
+    }
+
+    .lb-counter {
+      position: absolute;
+      top: -44px;
+      left: 0;
+      color: rgba(255, 255, 255, .4);
+      font-size: 0.82rem;
+      line-height: 36px;
+    }
+
+    /* ══ CTA BAND ══ */
     .cta-band {
-      position: relative; padding: 90px 40px; text-align: center;
+      position: relative;
+      padding: 90px 40px;
+      text-align: center;
       background: url('images/cta-bg.jpg') center / cover no-repeat;
     }
-    .cta-fb { position: absolute; inset: 0; background: linear-gradient(135deg,#1a0d05,#7a3b10); }
-    .cta-ov { position: absolute; inset: 0; background: rgba(10,5,2,.7); }
-    .cta-cnt { position: relative; z-index: 2; }
-    .cta-title { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: #fff; margin-bottom: 14px; }
-    .cta-desc { color: rgba(255,255,255,.6); font-size: 0.98rem; max-width: 500px; margin: 0 auto 32px; line-height: 1.8; }
 
-    /* ── FOOTER ── */
-    .footer { background: var(--dark); padding: 40px 40px 24px; text-align: center; }
-    .footer-brand { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: 4px; }
-    .footer-brand .s { color: var(--gold-lt); }
-    .footer-brand .n { color: #fff; }
-    .footer-tag { color: rgba(255,255,255,.3); font-size: 0.8rem; letter-spacing: .1em; margin-bottom: 18px; }
-    .footer-nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
-    .footer-nav a { color: rgba(255,255,255,.4); font-size: 0.82rem; padding: 5px 12px; border-radius: 4px; transition: color .2s; }
-    .footer-nav a:hover { color: #fff; }
-    .footer-copy { color: rgba(255,255,255,.15); font-size: 0.75rem; }
+    .cta-fb {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a0d05, #7a3b10);
+    }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) { .gallery-grid { columns: 2; } .lb-prev { left: -48px; } .lb-next { right: -48px; } }
+    .cta-ov {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 5, 2, .7);
+    }
+
+    .cta-cnt {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .cta-desc {
+      color: rgba(255, 255, 255, .6);
+      font-size: 0.98rem;
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.8;
+    }
+
+    /* ══ FOOTER ══ */
+    .footer {
+      background: var(--dark);
+      padding: 40px 40px 24px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .footer-brand .s {
+      color: var(--gold-lt);
+    }
+
+    .footer-brand .n {
+      color: #fff;
+    }
+
+    .footer-tag {
+      color: rgba(255, 255, 255, .3);
+      font-size: 0.8rem;
+      letter-spacing: .1em;
+      margin-bottom: 18px;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .footer-nav a {
+      color: rgba(255, 255, 255, .4);
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 4px;
+      transition: color .2s;
+    }
+
+    .footer-nav a:hover {
+      color: #fff;
+    }
+
+    .footer-copy {
+      color: rgba(255, 255, 255, .15);
+      font-size: 0.75rem;
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 900px) {
+      .gallery-grid {
+        columns: 2;
+      }
+
+      .lb-prev {
+        left: -48px;
+      }
+
+      .lb-next {
+        right: -48px;
+      }
+    }
+
     @media (max-width: 640px) {
-      .navbar { padding: 0 16px; }
-      .nav-links a { font-size: 0.75rem; padding: 6px 8px; }
-      .sec { padding: 60px 20px; }
-      .gallery-grid { columns: 1; }
-      .lb-prev, .lb-next { display: none; }
-      .lb-inner { width: 95%; }
+      .navbar {
+        padding: 0 16px;
+      }
+
+      .nav-links a {
+        font-size: 0.75rem;
+        padding: 6px 8px;
+      }
+
+      .sec {
+        padding: 60px 20px;
+      }
+
+      .gallery-start {
+        padding-top: calc(var(--nav-h) + 20px);
+      }
+
+      .filter-bar {
+        gap: 8px;
+        margin-bottom: 28px;
+      }
+
+      .filter-btn {
+        flex: 1 1 calc(50% - 8px);
+        text-align: center;
+      }
+
+      .gallery-grid {
+        columns: 1;
+      }
+
+      .lb-prev,
+      .lb-next {
+        display: none;
+      }
+
+      .lb-inner {
+        width: 95%;
+      }
+
+      .lb-counter {
+        position: static;
+        line-height: 1.4;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .lb-close {
+        top: 10px;
+        right: 10px;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <!-- ── NAVBAR ── -->
+  <!-- ══ NAVBAR ══ -->
   <nav class="navbar">
-    <div class="nav-logo">
-      <img src="images/LOGO.png" alt="SIBUGNGARI" />
+    <a href="index.html" class="nav-logo">
+      <img src="Images/LOGO.png" alt="SIBUGNGARI" />
       <div class="nav-brand"><span class="s">SIBUG</span><span class="n">NGARI</span></div>
-    </div>
+    </a>
+    <!-- Desktop links -->
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="attractions.html">Attractions</a>
-      <a href="gallery.html" class="active">Gallery</a>
-      <a href="contact.html" class="nav-contact">Contact</a>
-      <a href="about.html#motourism">Motourism</a>
+      <a href="about.html">ABOUT</a>
+      <a href="attractions.html">ATTRACTIONS</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="motourism.html" class="moto-anchor">MOTOURISM</a>
     </div>
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
-  <!-- ── PAGE BANNER ── -->
+  <!-- Mobile overlay -->
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- Mobile nav drawer -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="about.html">ABOUT</a>
+    <a href="attractions.html">ATTRACTIONS</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="motourism.html" class="moto-anchor">MOTOURISM</a>
+  </nav>
+
+  <!-- GALLERY PAGE BANNER -->
   <div class="page-banner">
     <div class="banner-fb"></div>
     <div class="banner-ov"></div>
     <div class="banner-cnt">
-      <div class="banner-eyebrow">Photos &amp; Scenery</div>
-      <div class="banner-title">Gallery</div>
-      <div class="banner-sub">A visual journey through the beauty of Zamboanga Sibugay</div>
+      <div class="banner-eyebrow">Our Photos</div>
+      <div class="banner-title">Scenes of <span style="color: var(--gold);">Zamboanga Sibugay</span></div>
+      <div class="banner-sub">Explore the beauty and culture of our province</div>
     </div>
     <div class="banner-cut"></div>
   </div>
 
-  <!-- ── GALLERY ── -->
-  <div class="sec">
+  <!-- GALLERY -->
+  <div class="sec gallery-start">
     <div class="sec-hdr">
       <div class="sec-label">Our Photos</div>
       <div class="sec-title">Scenes of Zamboanga Sibugay</div>
@@ -303,205 +1052,24 @@
       <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
       <button class="filter-btn" onclick="filterGallery('beach', this)">Beaches</button>
       <button class="filter-btn" onclick="filterGallery('nature', this)">Nature</button>
+      <button class="filter-btn" onclick="filterGallery('staycations', this)">Staycations</button>
       <button class="filter-btn" onclick="filterGallery('culture', this)">Culture</button>
       <button class="filter-btn" onclick="filterGallery('heritage', this)">Heritage</button>
       <button class="filter-btn" onclick="filterGallery('motourism', this)">Motourism</button>
-      <button class="filter-btn" onclick="filterGallery('food', this)">Food</button>
+      <button class="filter-btn" onclick="filterGallery('food', this)">Food &amp; souvenirs</button>
     </div>
 
     <!-- Masonry Grid -->
-    <div class="gallery-grid" id="galleryGrid">
-
-      <!-- 1 — Buluan Island (tall) -->
-      <div class="gal-item tall-item" data-cat="beach" data-index="0" onclick="openLightbox(0)">
-        <div class="gal-placeholder tall">🏝️</div>
-        <img src="Images/Buluan.jpg" alt="Buluan Island" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Beach</div>
-          <div class="gal-name">Buluan Island</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 2 — Stonehills Farm (mid) -->
-      <div class="gal-item" data-cat="nature" data-index="1" onclick="openLightbox(1)">
-        <div class="gal-placeholder mid">🌿</div>
-        <img src="Images/Stonehills.jpg" alt="Stonehills Farm" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Eco-Farm</div>
-          <div class="gal-name">Stonehills Farm</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 3 — Gacbusan Falls (tall) -->
-      <div class="gal-item" data-cat="nature" data-index="2" onclick="openLightbox(2)">
-        <div class="gal-placeholder tall">💧</div>
-        <img src="Images/Gacbusan Falls.jpg" alt="Gacbusan Falls" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Nature</div>
-          <div class="gal-name">Gacbusan Falls</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 4 — Cultural Festival (mid) -->
-      <div class="gal-item" data-cat="culture" data-index="3" onclick="openLightbox(3)">
-        <div class="gal-placeholder mid">🎭</div>
-        <img src="images/festivals.jpg" alt="Cultural Festival" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Culture</div>
-          <div class="gal-name">Cultural Festival</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 5 — Muyong Island (mid) -->
-      <div class="gal-item" data-cat="beach" data-index="4" onclick="openLightbox(4)">
-        <div class="gal-placeholder mid">🌅</div>
-        <img src="Images/Muyong.jpg" alt="Kabasalan Bay" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Beach</div>
-          <div class="gal-name">Muyong Island</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 6 — Motourism Route (mid) -->
-      <div class="gal-item" data-cat="motourism" data-index="5" onclick="openLightbox(5)">
-        <div class="gal-placeholder mid">🏍️</div>
-        <img src="Images/Riders1.jpg" alt="Motourism Ride" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Motourism</div>
-          <div class="gal-name">Riding the Province</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 7 — Malangas Coal Mines (tall) -->
-      <div class="gal-item" data-cat="heritage" data-index="6" onclick="openLightbox(6)">
-        <div class="gal-placeholder tall">⛏️</div>
-        <img src="Images/Dalisay Falls.jpg" alt="Dalisay Falls" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Heritage</div>
-          <div class="gal-name">Dalisay</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 8 — Ipil Beach (short) -->
-      <div class="gal-item" data-cat="beach" data-index="7" onclick="openLightbox(7)">
-        <div class="gal-placeholder short">🏖️</div>
-        <img src="images/ipil-beach.jpg" alt="Ipil Beach" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Beach</div>
-          <div class="gal-name">Ipil Beach</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 9 — Local Cuisine (short) -->
-      <div class="gal-item" data-cat="food" data-index="8" onclick="openLightbox(8)">
-        <div class="gal-placeholder short">🍽️</div>
-        <img src="images/local-food.jpg" alt="Local Cuisine" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Food</div>
-          <div class="gal-name">Local Cuisine</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 10 — Cathedral (mid) -->
-      <div class="gal-item" data-cat="heritage" data-index="9" onclick="openLightbox(9)">
-        <div class="gal-placeholder mid">⛪</div>
-        <img src="Images/Cathedral of Saint Joseph the Worker.jpg" alt="Cathedral of Saint Joseph the Worker" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Heritage</div>
-          <div class="gal-name">Cathedral of Saint Joseph the Worker</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 11 — Pandilusan Island (mid) -->
-      <div class="gal-item" data-cat="beach" data-index="10" onclick="openLightbox(10)">
-        <div class="gal-placeholder mid"></div>
-        <img src="Images/Moro Gulf Sunset.jpg" alt="Moro Gulf Sunset" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Coastline</div>
-          <div class="gal-name">Pandilusan Island</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 12 — Indigenous Crafts (tall) -->
-      <div class="gal-item" data-cat="culture" data-index="11" onclick="openLightbox(11)">
-        <div class="gal-placeholder tall"></div>
-        <img src="Images/Subanen Indigenous Crafts.jpg" alt="Indigenous Arts" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Culture</div>
-          <div class="gal-name">Subanen Indigenous Crafts</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 13 — Stonehills Riders (mid) -->
-      <div class="gal-item" data-cat="motourism" data-index="12" onclick="openLightbox(12)">
-        <div class="gal-placeholder mid">🌾</div>
-        <img src="Images/Riders.jpg" alt="Stonehills Farm Riders" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Motourism</div>
-          <div class="gal-name">Riders at Stonehills Farm</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 14 — Seafood (short) -->
-      <div class="gal-item" data-cat="food" data-index="13" onclick="openLightbox(13)">
-        <div class="gal-placeholder short">🦞</div>
-        <img src="Images/Kabug.jpg" alt="Fresh Seafood" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Food</div>
-          <div class="gal-name">Kabug Mangroves and Wetlands</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-      <!-- 15 — Capitol (short) -->
-      <div class="gal-item" data-cat="heritage" data-index="14" onclick="openLightbox(14)">
-        <div class="gal-placeholder short">🏛️</div>
-        <img src="Images/Zamboanga Sibugay Capitol.jpg" alt="Capitol" style="display:none" onload="this.previousElementSibling.style.display='none';this.style.display='block';" />
-        <div class="gal-overlay"></div>
-        <div class="gal-info">
-          <div class="gal-tag">Landmark</div>
-          <div class="gal-name">Zamboanga Sibugay Capitol</div>
-        </div>
-        <div class="gal-zoom">🔍</div>
-      </div>
-
-    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
   </div>
 
-  <!-- ── LIGHTBOX ── -->
+  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
     <div class="lb-inner">
-      <div class="lb-counter" id="lbCounter">1 / 15</div>
-      <button class="lb-close" onclick="closeLightbox()">✕</button>
-      <button class="lb-nav lb-prev" onclick="lbNav(-1)">‹</button>
-      <button class="lb-nav lb-next" onclick="lbNav(1)">›</button>
+      <div class="lb-counter" id="lbCounter">1 / 1</div>
+      <button class="lb-close" onclick="closeLightbox()">x</button>
+      <button class="lb-nav lb-prev" onclick="lbNav(-1)">&lt;</button>
+      <button class="lb-nav lb-next" onclick="lbNav(1)">&gt;</button>
       <div class="lb-img-wrap" id="lbImgWrap">
         <span id="lbEmoji" style="font-size:8rem;"></span>
         <img id="lbImg" src="" alt="" style="display:none" />
@@ -514,18 +1082,19 @@
     </div>
   </div>
 
-  <!-- ── CTA ── -->
+  <!-- CTA -->
   <div class="cta-band">
     <div class="cta-fb"></div>
     <div class="cta-ov"></div>
     <div class="cta-cnt">
       <div class="cta-title">Visit Zamboanga Sibugay</div>
-      <div class="cta-desc">These photos are just a glimpse. Come and experience the real beauty of the province for yourself!</div>
+      <div class="cta-desc">These photos are just a glimpse. Come and experience the real beauty of the province for
+        yourself!</div>
       <a href="contact.html" class="btn-gold">Plan Your Trip</a>
     </div>
   </div>
 
-  <!-- ── FOOTER ── -->
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-brand"><span class="s">SIBUG</span><span class="n">NGARI</span></div>
     <div class="footer-tag">Discover Zamboanga Sibugay</div>
@@ -533,7 +1102,7 @@
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="attractions.html">Attractions</a>
-      <a href="about.html#motourism">Motourism</a>
+      <a href="motourism.html">Motourism</a>
       <a href="gallery.html">Gallery</a>
       <a href="contact.html">Contact</a>
     </div>
@@ -541,24 +1110,127 @@
   </footer>
 
   <script>
-    // ── GALLERY DATA ──
+    /* HAMBURGER MENU */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    const navOverlay = document.getElementById('navOverlay');
+
+    function toggleMenu(open) {
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      navOverlay.classList.toggle('open', open);
+      if (open) {
+        mobileNav.classList.add('open');
+      } else {
+        mobileNav.classList.remove('open');
+      }
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.contains('open');
+      toggleMenu(!isOpen);
+    });
+
+    navOverlay.addEventListener('click', () => toggleMenu(false));
+
+    // Close mobile nav when a link is clicked
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => toggleMenu(false));
+    });
+
+    /* ACTIVE NAV LINK */
+    function setActiveNav() {
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href');
+        if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+          link.classList.add('active');
+        }
+      });
+    }
+    setActiveNav();
+
+    // Gallery data
     const photos = [
-      { emoji:'', img:'Images/Buluan.jpg',    tag:'Beach',      name:'Buluan Island',                loc:'📍 Ipil, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/Stonehills.jpg',        tag:'Eco-Farm',   name:'Stonehills Farm',              loc:'📍 Tungawan, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/Gacbusan falls.jpg',        tag:'Nature',     name:'Naga Falls',                   loc:'📍 Kabasalan, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/Festivals.jpg',         tag:'Culture',    name:'Cultural Festival',            loc:'📍 Zamboanga Sibugay' },
-      { emoji:'', img:'Images/Muyong Island.jpg',     tag:'Beach',      name:'Muyong Island',                loc:'📍 Malangas, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/moto-ride.jpg',         tag:'Motourism',  name:'Riding the Province',          loc:'📍 Zamboanga Sibugay' },
-      { emoji:'', img:'Images/malangas.jpg',          tag:'Heritage',   name:'Malangas Coal Mines',          loc:'📍 Malangas, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/ipil-beach.jpg',        tag:'Beach',      name:'Ipil Beach',                   loc:'📍 Ipil, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/local-food.jpg',        tag:'Food',       name:'Local Cuisine',                loc:'📍 Zamboanga Sibugay' },
-      { emoji:'', img:'Images/Cathedral of Saint Joseph the Worker.jpg',            tag:'Heritage',   name:'Cathedral of Saint Joseph the Worker',  loc:'📍 Ipil, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/Pandilusan Island.jpg',         tag:'Coastline',  name:'Pandilusan Island',             loc:'📍 Payao, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/Subanen Indigenous Crafts.jpg',   tag:'Culture',    name:'Subanen Indigenous Crafts',    loc:'📍 Zamboanga Sibugay' },
-      { emoji:'', img:'Images/stonehills-moto.jpg',   tag:'Motourism',  name:'Riders at Stonehills Farm',    loc:'📍 Tungawan, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/Kabug.jpg',           tag:'Food',       name:'Kabug Mangroves and Wetlands',      loc:'📍 Brgy. Laih, Siay, Zamboanga Sibugay' },
-      { emoji:'', img:'Images/Zamboanga Sibugay Capitol.jpg',           tag:'Landmark',   name:'Zamboanga Sibugay Capitol',    loc:'📍 Ipil, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Background.jpg', tag: 'Nature', name: 'Background', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Buluan.jpg', tag: 'Beach', name: 'Buluan', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Capitol.jpg', tag: 'Heritage', name: 'Capitol', loc: 'Ipil, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Cathedral of Saint Joseph the Worker.jpg', tag: 'Heritage', name: 'St. Joseph the Worker Cathedral', loc: 'Ipil, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Dalisay Falls.jpg', tag: 'Nature', name: 'Dalisay Falls', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Tipan Cave.jpg', tag: 'Nature', name: 'Tipan Cave', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/luling hayaw park.jpg', tag: 'Nature', name: 'Luling Hayaw Park', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/lulinghayaw.jpg', tag: 'Nature', name: 'Lulinghayaw', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Festivals.jpg', tag: 'Culture', name: 'Sibug-Sibug Festival', loc: 'Ipil, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Gacbusan falls.jpg', tag: 'Nature', name: 'Gacbusan Falls', loc: 'Kabasalan, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/gateway.jpg', tag: 'Heritage', name: 'Gateway', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/indigenous.jpg', tag: 'Culture', name: 'Indigenous', loc: 'Zamboanga Peninsula' },
+      { emoji: '', img: 'Images/jackies hotel and restaurant.jpg', tag: 'Staycations', name: "Jackie's Hotel & Restaurant", loc: 'Ipil, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Kabug.jpg', tag: 'Nature', name: 'Kabug', loc: 'Siay, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Labuyo Beach.jpg', tag: 'Beach', name: 'Labuyo Beach', loc: 'RT Lim, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Linguisan beach.jpg', tag: 'Beach', name: 'Linguisan Beach', loc: 'Tungawan, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Litayon Island.jpg', tag: 'Beach', name: 'Litayon Island', loc: 'Alicia, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Local Cuisine.jpg', tag: 'Food', name: 'Local Cuisine', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Souovenir Caps.jpg', tag: 'Food', name: 'Souvenir Caps', loc: 'Ipil, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Batchoy.jpg', tag: 'Food', name: 'Batchoy', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/balachan.jpg', tag: 'Food', name: 'Balachan', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Lokot-lokot.jpg', tag: 'Food', name: 'Lokot-lokot', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Banana Chip.jpg', tag: 'Food', name: 'Banana Chip', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Crab paste.jpg', tag: 'Food', name: 'Crab Paste', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Sibugay Shirt.jpg', tag: 'Food', name: 'Sibugay Shirt', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/malagandis.jpg', tag: 'Nature', name: 'Malagandis Falls', loc: 'Titay, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Muyong.jpg', tag: 'Beach', name: 'Muyong', loc: 'Malangas, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Pandilusan Island.jpg', tag: 'Beach', name: 'Pandilusan Island', loc: 'Payao, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Riders.jpg', tag: 'Motourism', name: 'Riders', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Riders1.jpg', tag: 'Motourism', name: 'Riding the Province', loc: 'Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Rotunda.jpg', tag: 'Heritage', name: 'Rotunda Obelisk', loc: 'Ipil, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Saroc-saroc Beach.jpg', tag: 'Beach', name: 'Saroc-saroc Beach', loc: 'Ipil, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Stonehills.jpg', tag: 'Staycations', name: 'Stonehills Farm', loc: 'Makilas, Ipil, Zamboanga Sibugay' },
+      { emoji: '', img: 'Images/Subanen Indigenous Crafts.jpg', tag: 'Culture', name: 'Subanen Indigenous Craft', loc: 'Zamboanga Peninsula' },
+      { emoji: '', img: 'Images/Zamboanga Sibugay Capitol.jpg', tag: 'Heritage', name: 'Zamboanga Sibugay Capitol', loc: 'Ipil, Zamboanga Sibugay' }
     ];
+
+    function categoryClass(tag) {
+      const norm = tag.toLowerCase();
+      if (norm === 'beach') return 'beach';
+      if (norm === 'nature') return 'nature';
+      if (norm === 'culture') return 'culture';
+      if (norm === 'heritage' || norm === 'landmark') return 'heritage';
+      if (norm === 'motourism') return 'motourism';
+      if (norm === 'food') return 'food';
+      if (norm === 'staycations') return 'staycations';
+      return 'all';
+    }
+
+    function renderGallery() {
+      const galleryGrid = document.getElementById('galleryGrid');
+      galleryGrid.innerHTML = '';
+      const sizes = ['tall', 'mid', 'short'];
+
+      photos.forEach((p, i) => {
+        const size = sizes[i % sizes.length];
+        const card = document.createElement('div');
+        card.className = `gal-item ${size === 'tall' ? 'tall-item' : ''}`;
+        card.dataset.cat = categoryClass(p.tag);
+        card.dataset.index = i;
+        card.onclick = () => openLightbox(i);
+        card.innerHTML = `
+          <div class="gal-placeholder ${size}"></div>
+          <img src="${p.img}" alt="${p.name}" style="display:none"
+            onload="this.previousElementSibling.style.display='none';this.style.display='block';"
+            onerror="this.previousElementSibling.style.display='flex';this.style.display='none';" />
+          <div class="gal-overlay"></div>
+          <div class="gal-info">
+            <div class="gal-tag">${p.tag}</div>
+            <div class="gal-name">${p.name}</div>
+          </div>
+          <div class="gal-zoom">+</div>
+        `;
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    renderGallery();
 
     let currentIndex = 0;
     let visibleItems = [];
@@ -582,9 +1254,9 @@
       const idx = parseInt(el.dataset.index);
       const p = photos[idx];
       document.getElementById('lbEmoji').textContent = p.emoji;
-      document.getElementById('lbTag').textContent   = p.tag;
-      document.getElementById('lbName').textContent  = p.name;
-      document.getElementById('lbLoc').textContent   = p.loc;
+      document.getElementById('lbTag').textContent = p.tag;
+      document.getElementById('lbName').textContent = p.name;
+      document.getElementById('lbLoc').textContent = p.loc;
       document.getElementById('lbCounter').textContent = `${currentIndex + 1} / ${visibleItems.length}`;
       const img = document.getElementById('lbImg');
       img.src = p.img;
@@ -613,11 +1285,11 @@
     document.addEventListener('keydown', e => {
       if (!document.getElementById('lightbox').classList.contains('open')) return;
       if (e.key === 'ArrowRight') lbNav(1);
-      if (e.key === 'ArrowLeft')  lbNav(-1);
-      if (e.key === 'Escape')     closeLightbox();
+      if (e.key === 'ArrowLeft') lbNav(-1);
+      if (e.key === 'Escape') closeLightbox();
     });
 
-    // ── FILTER ──
+    // FILTER
     function filterGallery(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -637,7 +1309,18 @@
         }
       });
     }
+
+    /* NAVBAR SCROLL DETECTION */
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
   </script>
 
 </body>
+
 </html>

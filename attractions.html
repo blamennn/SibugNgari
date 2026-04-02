@@ -1,349 +1,1130 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Attractions - SIBUGNGARI</title>
+  <link rel="icon" type="image/png" href="Images/LOGO.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
-      --brown:   #7a3b10;
-      --gold:    #d4940a;
+      --brown: #7a3b10;
+      --gold: #d4940a;
       --gold-lt: #f0b429;
-      --dark:    #1a0d05;
-      --cream:   #f9f5f0;
-      --gray:    #f2ede8;
-      --text:    #1e1209;
-      --soft:    #6b5444;
+      --dark: #1a0d05;
+      --cream: #f9f5f0;
+      --gray: #f2ede8;
+      --text: #1e1209;
+      --soft: #6b5444;
+      --teal: #1a9a7a;
+      --teal-lt: #22b890;
+      --nav-h: 64px;
+      --input-bg: #E9DFC6;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Outfit', sans-serif; background: #fff; color: var(--text); overflow-x: hidden; }
-    a { text-decoration: none; }
-    img { max-width: 100%; display: block; }
 
-    /* ── NAVBAR ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #fff;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* â”€â”€ NAVBAR â”€â”€ */
     .navbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-      height: 64px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 40px;
-      background: #1a0d05;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px, 4vw, 40px);
+      background: transparent;
+      border-bottom: none;
+      box-shadow: none;
+      transition: background .4s ease, border-color .4s ease, box-shadow .4s ease;
     }
-    .nav-logo { display: flex; align-items: center; gap: 10px; }
-    .nav-logo img { height: 36px; width: 36px; object-fit: contain; border-radius: 50%; }
-    .nav-brand { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 700; }
-    .nav-brand .s { color: var(--gold); }
-    .nav-brand .n { color: #fff; }
-    .nav-links { display: flex; align-items: center; gap: 2px; }
-    .nav-links a { font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.6); padding: 7px 14px; border-radius: 6px; transition: all .18s; text-transform: uppercase; letter-spacing: 0.1em; }
-    .nav-links a:hover, .nav-links a.active { color: var(--gold); background: transparent; }
-    .nav-links a.nav-contact { background: #719E5D; color: #fff; padding: 7px 20px; margin-left: 6px; border-radius: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-    .nav-links a.nav-contact:hover { background: #5c854a; color: #fff; }
 
-    /* ── PAGE BANNER ── */
-    .page-banner {
-      position: relative; height: 420px; margin-top: 64px;
-      display: flex; align-items: center; justify-content: center;
-      background: url('images/attractions-banner.jpg') center center / cover no-repeat;
-      text-align: center;
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
     }
-    .banner-fb {
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, #0a1a2a 0%, #1a4a6a 55%, #2a7aaa 100%);
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-height: 44px;
     }
-    .banner-ov { position: absolute; inset: 0; background: rgba(8,16,28,0.62); }
-    .banner-cnt { position: relative; z-index: 2; padding: 0 24px; }
-    .banner-eyebrow {
-      font-size: 0.75rem; letter-spacing: .22em; text-transform: uppercase;
-      color: var(--gold-lt); font-weight: 600; margin-bottom: 14px;
-      opacity: 0; animation: fadeUp .6s .2s forwards;
+
+    .nav-logo img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 0;
     }
-    .banner-title {
+
+    .nav-brand {
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700;
-      color: #fff; line-height: 1; margin-bottom: 16px;
-      opacity: 0; animation: fadeUp .6s .35s forwards;
-    }
-    .banner-sub {
-      color: rgba(255,255,255,.6); font-size: 1rem; font-weight: 300;
-      max-width: 520px; margin: 0 auto;
-      opacity: 0; animation: fadeUp .6s .5s forwards;
-    }
-    .banner-cut {
-      position: absolute; bottom: -1px; left: 0; right: 0;
-      height: 60px; background: #fff;
-      clip-path: polygon(0 100%, 100% 0, 100% 100%);
-    }
-    @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
-
-    /* ── BUTTONS ── */
-    .btn-gold { display: inline-block; background: var(--gold); color: #fff; font-weight: 600; font-size: 0.9rem; padding: 13px 28px; border-radius: 4px; transition: all .2s; box-shadow: 0 4px 18px rgba(212,148,10,.3); }
-    .btn-gold:hover { background: var(--gold-lt); color: var(--dark); transform: translateY(-2px); }
-    .btn-outline { display: inline-block; background: transparent; color: var(--brown); font-weight: 600; font-size: 0.85rem; padding: 10px 22px; border-radius: 4px; border: 1.5px solid var(--brown); transition: all .2s; }
-    .btn-outline:hover { background: var(--brown); color: #fff; }
-    .btn-ghost-dark { display: inline-block; background: transparent; color: #fff; font-weight: 500; font-size: 0.9rem; padding: 12px 26px; border-radius: 4px; border: 1.5px solid rgba(255,255,255,.4); transition: all .2s; }
-    .btn-ghost-dark:hover { border-color: var(--gold-lt); color: var(--gold-lt); }
-
-    /* ── SECTION SHELLS ── */
-    .sec { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
-    .sec-full { padding: 80px 40px; }
-    .sec-hdr { text-align: center; margin-bottom: 52px; }
-    .sec-label { font-size: 0.72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
-    .sec-title { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 14px; }
-    .sec-line { width: 48px; height: 3px; margin: 0 auto; background: linear-gradient(to right, var(--gold), var(--brown)); border-radius: 2px; }
-
-    /* ── FILTER TABS ── */
-    .filter-bar {
-      display: flex; justify-content: center;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 48px;
-    }
-    .filter-btn {
-      padding: 9px 22px; border-radius: 30px;
-      border: 1.5px solid #ddd; background: #fff;
-      color: var(--soft); font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; transition: all .18s;
-      font-family: 'Outfit', sans-serif;
-    }
-    .filter-btn:hover { border-color: var(--gold); color: var(--brown); }
-    .filter-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
-
-    /* ── FEATURED CARD (LARGE — TOP) ── */
-    .featured-spot {
-      display: grid; grid-template-columns: 1.1fr 0.9fr;
-      gap: 0; border-radius: 14px; overflow: hidden;
-      box-shadow: 0 8px 36px rgba(0,0,0,0.13);
-      margin-bottom: 32px;
-    }
-    .feat-img {
-      position: relative; min-height: 400px;
-      background: linear-gradient(135deg,#0a3a6a,#1a6aaa);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 7rem; overflow: hidden;
-    }
-    .feat-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .feat-badge {
-      position: absolute; top: 20px; left: 20px; z-index: 2;
-      background: var(--gold); color: #fff;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase; padding: 6px 14px; border-radius: 3px;
-    }
-    .feat-body {
-      background: #fff; padding: 48px 40px;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .feat-tag {
-      display: inline-block; background: var(--cream);
-      border-left: 3px solid var(--gold); color: var(--brown);
-      font-size: 0.72rem; font-weight: 700; letter-spacing: .1em;
-      text-transform: uppercase; padding: 5px 12px; margin-bottom: 16px;
-    }
-    .feat-name {
-      font-family: 'Outfit', sans-serif;
-      font-size: 2.2rem; font-weight: 700; color: var(--text);
-      line-height: 1.15; margin-bottom: 10px;
-    }
-    .feat-loc { font-size: 0.82rem; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
-    .feat-desc { font-size: 0.95rem; color: var(--soft); line-height: 1.8; margin-bottom: 28px; }
-    .feat-highlights {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;
-    }
-    .feat-tag-sm {
-      background: var(--gray); color: var(--brown);
-      font-size: 0.76rem; font-weight: 600; padding: 5px 12px; border-radius: 20px;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 700;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      line-height: 1;
     }
 
-    /* ── SPOT CARDS GRID ── */
-    .spots-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    .nav-brand .s {
+      color: var(--gold-lt);
+      transition: color .4s ease;
     }
-    .spot-card {
-      border-radius: 12px; overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.09);
-      background: #fff; transition: transform .25s, box-shadow .25s;
+
+    .navbar.scrolled .nav-brand .s {
+      color: var(--gold);
     }
-    .spot-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(0,0,0,0.15); }
-    .spot-img {
-      height: 210px; position: relative; overflow: hidden;
-      display: flex; align-items: center; justify-content: center; font-size: 4rem;
+
+    .nav-brand .n {
+      color: #fff;
+      transition: color .4s ease;
     }
-    .spot-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .spot-img-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%);
+
+    .navbar.scrolled .nav-brand .n {
+      color: var(--dark);
     }
-    .spot-tag {
-      position: absolute; top: 12px; left: 12px; z-index: 2;
-      font-size: 0.68rem; font-weight: 700; letter-spacing: .06em;
-      text-transform: uppercase; padding: 4px 11px; border-radius: 3px;
+
+    /* Desktop nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 7px 12px;
+      border-radius: 6px;
+      transition: all .18s, color .4s ease;
+      white-space: nowrap;
+      min-height: 38px;
+      position: relative;
+      z-index: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .navbar.scrolled .nav-links a {
+      color: #555;
+    }
+
+    .nav-links a:not(.moto-anchor)::before {
+      content: '';
+      position: absolute;
+      inset: 4px 6px;
+      border-radius: 999px;
+      background: #d4940a;
+      opacity: 0;
+      transform: scale(.72);
+      transition: transform .22s ease, opacity .22s ease, box-shadow .22s ease;
+      box-shadow: 0 8px 18px rgba(212, 148, 10, .32);
+      z-index: -1;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: transparent;
+    }
+
+    .nav-links a:not(.moto-anchor):hover::before,
+    .nav-links a:not(.moto-anchor).active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-links a.moto-anchor {
+      background-color: white;
+      color: var(--dark);
+      border-radius: 50px;
+      font-weight: 600;
+      padding: 10px 24px;
+      margin-left: 4px;
+      letter-spacing: 1.5px;
+      transition: all .35s ease, letter-spacing .35s ease;
+      box-shadow: 0 4px 12px rgba(212, 148, 10, 0);
+      position: relative;
+      overflow: visible;
+    }
+
+    .nav-links a.moto-anchor:hover {
+      background-color: var(--gold);
+      color: #fff;
+      letter-spacing: 3px;
+      box-shadow: 0 8px 24px rgba(212, 148, 10, 0.4);
+    }
+
+    .nav-links a.moto-anchor:active {
+      transform: translateY(4px);
+      transition: transform 100ms ease;
+    }
+
+    .navbar.scrolled .nav-links a.moto-anchor {
+      background-color: white;
+      color: var(--dark);
+    }
+
+    /* Hamburger button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+      border-radius: 6px;
+      transition: background .18s;
+    }
+
+    .hamburger:hover {
+      background: var(--gray);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s, background .4s ease;
+      transform-origin: center;
+    }
+
+    .navbar.scrolled .hamburger span {
+      background: var(--text);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 998;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      flex-direction: column;
+      padding: 16px;
+      gap: 4px;
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: transform .25s, opacity .25s;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      transition: background .18s;
+      position: relative;
+      z-index: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .mobile-nav a:not(.moto-anchor)::before {
+      content: '';
+      position: absolute;
+      inset: 6px 10px;
+      border-radius: 999px;
+      background: #d4940a;
+      opacity: 0;
+      transform: scale(.82);
+      transition: transform .22s ease, opacity .22s ease, box-shadow .22s ease;
+      box-shadow: 0 8px 18px rgba(212, 148, 10, .28);
+      z-index: -1;
+    }
+
+    .mobile-nav a:hover,
+    .mobile-nav a.active {
+      background: transparent;
       color: #fff;
     }
-    .spot-moto-tag {
-      position: absolute; top: 12px; right: 12px; z-index: 2;
-      background: rgba(255,255,255,.92); color: var(--brown);
-      font-size: 0.65rem; font-weight: 700; letter-spacing: .04em;
-      text-transform: uppercase; padding: 4px 10px; border-radius: 3px;
-    }
-    .spot-body { padding: 20px 22px; }
-    .spot-loc { font-size: 0.76rem; color: var(--gold); font-weight: 600; margin-bottom: 5px; }
-    .spot-name { font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
-    .spot-desc { font-size: 0.85rem; color: var(--soft); line-height: 1.65; margin-bottom: 18px; }
-    .spot-footer { display: flex; align-items: center; justify-content: space-between; }
-    .spot-ideal { font-size: 0.76rem; color: var(--soft); }
-    .spot-link { font-size: 0.82rem; font-weight: 700; color: var(--brown); display: inline-flex; align-items: center; gap: 4px; transition: gap .18s, color .18s; }
-    .spot-link:hover { gap: 8px; color: var(--gold); }
 
-    /* ── BEST TIME BAND ── */
+    .mobile-nav a:not(.moto-anchor):hover::before,
+    .mobile-nav a:not(.moto-anchor).active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mobile-nav a.moto-anchor {
+      background: var(--teal);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .mobile-nav a.moto-anchor:hover {
+      background: var(--teal-lt);
+    }
+
+    /* Overlay when mobile menu open */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 997;
+      background: rgba(0, 0, 0, .3);
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-overlay.open {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* â”€â”€ BUTTONS â”€â”€ */
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 28px;
+      border-radius: 4px;
+      transition: all .25s ease;
+      box-shadow: 0 4px 18px rgba(212, 148, 10, .3);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-lt);
+      color: var(--dark);
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 28px rgba(212, 148, 10, .5);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--brown);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 10px 22px;
+      border-radius: 4px;
+      border: 1.5px solid var(--brown);
+      transition: all .2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--brown);
+      color: #fff;
+    }
+
+    .btn-ghost-dark {
+      display: inline-block;
+      background: transparent;
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 12px 26px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(255, 255, 255, .4);
+      transition: all .25s ease;
+    }
+
+    .btn-ghost-dark:hover {
+      border-color: var(--gold-lt);
+      color: var(--gold-lt);
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(240, 180, 41, .3);
+    }
+
+    /* PAGE BANNER */
+    .page-banner {
+      position: relative;
+      height: 420px;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url('Images/Rotunda.jpg') center center / cover no-repeat;
+      text-align: center;
+    }
+
+    .banner-fb {
+      position: absolute;
+      inset: 0;
+      background: url('Images/Rotunda.jpg') center center / cover no-repeat;
+    }
+
+    .banner-ov {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 7, 2, 0.62);
+    }
+
+    .banner-cnt {
+      position: relative;
+      z-index: 2;
+      padding: 64px 24px 0;
+    }
+
+    .banner-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      font-weight: 600;
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp .6s .2s forwards;
+    }
+
+    .banner-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp .6s .35s forwards;
+    }
+
+    .banner-sub {
+      color: rgba(255, 255, 255, .6);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeUp .6s .5s forwards;
+    }
+
+    .banner-cut {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: #fff;
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* â”€â”€ SECTION SHELLS â”€â”€ */
+    .sec {
+      padding: 80px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .sec-full {
+      padding: 80px 40px;
+    }
+
+    .spots-start {
+      padding-top: calc(var(--nav-h) + 32px);
+    }
+
+    .sec-hdr {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .sec-label {
+      font-size: 0.72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .sec-line {
+      width: 48px;
+      height: 3px;
+      margin: 0 auto;
+      background: linear-gradient(to right, var(--gold), var(--brown));
+      border-radius: 2px;
+    }
+
+    /* â”€â”€ FILTER TABS â”€â”€ */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .filter-btn {
+      padding: 9px 22px;
+      border-radius: 30px;
+      border: 1.5px solid #ddd;
+      background: #fff;
+      color: var(--soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--brown);
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* â”€â”€ FEATURED CARD (LARGE â€” TOP) â”€â”€ */
+    .featured-spot {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 36px rgba(0, 0, 0, 0.13);
+      margin-bottom: 32px;
+    }
+
+    .feat-img {
+      position: relative;
+      min-height: 400px;
+      background: linear-gradient(135deg, #0a3a6a, #1a6aaa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      overflow: hidden;
+    }
+
+    .feat-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .feat-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 2;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 3px;
+    }
+
+    .feat-body {
+      background: #fff;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .feat-tag {
+      display: inline-block;
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      margin-bottom: 16px;
+    }
+
+    .feat-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .feat-loc {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .feat-desc {
+      font-size: 0.95rem;
+      color: var(--soft);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .feat-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .feat-tag-sm {
+      background: var(--gray);
+      color: var(--brown);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    /* â”€â”€ SPOT CARDS GRID â”€â”€ */
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .spot-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.12);
+      background: #fff;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .spot-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .spot-img {
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .spot-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .spot-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, transparent 55%);
+    }
+
+    .spot-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 3px;
+      color: #fff;
+    }
+
+    .spot-moto-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      background: rgba(255, 255, 255, .92);
+      color: var(--brown);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    .spot-body {
+      padding: 20px 22px;
+    }
+
+    .spot-loc {
+      font-size: 0.76rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .spot-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .spot-desc {
+      font-size: 0.85rem;
+      color: var(--soft);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .spot-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .spot-ideal {
+      font-size: 0.76rem;
+      color: var(--soft);
+    }
+
+    .spot-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brown);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap .18s, color .18s;
+    }
+
+    .spot-link:hover {
+      gap: 8px;
+      color: var(--gold);
+    }
+
+    /* â”€â”€ BEST TIME BAND â”€â”€ */
     .best-time-band {
       background: var(--dark);
       padding: 72px 40px;
     }
+
     .best-time-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 64px;
+      align-items: center;
     }
-    .bt-label { font-size: 0.72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 14px; }
-    .bt-title { font-family: 'Outfit', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 14px; }
-    .bt-desc { color: rgba(255,255,255,.55); font-size: 0.92rem; line-height: 1.8; }
-    .months-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+
+    .bt-label {
+      font-size: 0.72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .bt-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .bt-desc {
+      color: rgba(255, 255, 255, .55);
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
     .month-box {
-      background: rgba(255,255,255,.06); border-radius: 8px;
-      padding: 14px 8px; text-align: center;
-      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255, 255, 255, .06);
+      border-radius: 8px;
+      padding: 14px 8px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, .08);
       transition: all .2s;
     }
-    .month-box.peak { background: rgba(212,148,10,.18); border-color: var(--gold); }
-    .month-box:hover { background: rgba(255,255,255,.12); }
-    .month-name { font-size: 0.72rem; color: rgba(255,255,255,.5); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
-    .month-box.peak .month-name { color: var(--gold-lt); }
-    .month-icon { font-size: 1.2rem; margin-bottom: 4px; }
-    .month-status { font-size: 0.65rem; color: rgba(255,255,255,.35); }
-    .month-box.peak .month-status { color: var(--gold); font-weight: 600; }
 
-    /* ── MOTOURISM CALLOUT ── */
-    .moto-callout {
-      position: relative; min-height: 340px; display: flex; align-items: center;
-      background: url('images/moto-bg.jpg') center center / cover no-repeat;
+    .month-box.peak {
+      background: rgba(212, 148, 10, .18);
+      border-color: var(--gold);
     }
-    .moto-fb { position: absolute; inset: 0; background: linear-gradient(120deg,#0a1a14,#1a4a3a 55%,#2d7a5a); }
-    .moto-ov { position: absolute; inset: 0; background: linear-gradient(to right, rgba(5,15,10,.88) 0%, rgba(5,15,10,.45) 55%, rgba(5,15,10,.1) 100%); }
-    .moto-callout-cnt {
-      position: relative; z-index: 2; padding: 64px 72px; max-width: 620px;
+
+    .month-box:hover {
+      background: rgba(255, 255, 255, .12);
     }
-    .moto-lbl { font-size: 0.72rem; letter-spacing: .2em; text-transform: uppercase; color: #5ee0b0; font-weight: 700; margin-bottom: 12px; }
-    .moto-title { font-family: 'Outfit', sans-serif; font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 16px; }
-    .moto-desc { color: rgba(255,255,255,.65); font-size: 0.95rem; line-height: 1.8; margin-bottom: 28px; }
-    .btn-teal { display: inline-block; background: #1a9a7a; color: #fff; font-weight: 600; font-size: 0.9rem; padding: 13px 28px; border-radius: 4px; transition: all .2s; }
-    .btn-teal:hover { background: #22b890; transform: translateY(-2px); }
 
-    /* ── CTA ── */
-    .cta-band { background: var(--cream); padding: 80px 40px; text-align: center; }
-    .cta-title { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--text); margin-bottom: 14px; }
-    .cta-desc { color: var(--soft); font-size: 0.98rem; max-width: 500px; margin: 0 auto 32px; line-height: 1.8; }
+    .month-name {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, .5);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
 
-    /* ── FOOTER ── */
-    .footer { background: var(--dark); padding: 40px 40px 24px; text-align: center; }
-    .footer-brand { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: 4px; }
-    .footer-brand .s { color: var(--gold-lt); }
-    .footer-brand .n { color: #fff; }
-    .footer-tag { color: rgba(255,255,255,.3); font-size: 0.8rem; letter-spacing: .1em; margin-bottom: 18px; }
-    .footer-nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
-    .footer-nav a { color: rgba(255,255,255,.4); font-size: 0.82rem; padding: 5px 12px; border-radius: 4px; transition: color .2s; }
-    .footer-nav a:hover { color: #fff; }
-    .footer-copy { color: rgba(255,255,255,.15); font-size: 0.75rem; }
+    .month-box.peak .month-name {
+      color: var(--gold-lt);
+    }
 
-    /* ── RESPONSIVE ── */
+    .month-icon {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .month-status {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, .35);
+    }
+
+    .month-box.peak .month-status {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* â”€â”€ CTA â”€â”€ */
+    .cta-band {
+      background: var(--cream);
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .cta-desc {
+      color: var(--soft);
+      font-size: 0.98rem;
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.8;
+    }
+
+    /* â”€â”€ FOOTER â”€â”€ */
+    .footer {
+      background: var(--dark);
+      padding: 40px 40px 24px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .footer-brand .s {
+      color: var(--gold-lt);
+    }
+
+    .footer-brand .n {
+      color: #fff;
+    }
+
+    .footer-tag {
+      color: rgba(255, 255, 255, .3);
+      font-size: 0.8rem;
+      letter-spacing: .1em;
+      margin-bottom: 18px;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .footer-nav a {
+      color: rgba(255, 255, 255, .4);
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 4px;
+      transition: color .2s;
+    }
+
+    .footer-nav a:hover {
+      color: #fff;
+    }
+
+    .footer-copy {
+      color: rgba(255, 255, 255, .15);
+      font-size: 0.75rem;
+    }
+
+    /* â”€â”€ RESPONSIVE â”€â”€ */
     @media (max-width: 960px) {
-      .featured-spot { grid-template-columns: 1fr; }
-      .feat-img { min-height: 280px; }
-      .spots-grid { grid-template-columns: repeat(2,1fr); }
-      .best-time-inner { grid-template-columns: 1fr; gap: 36px; }
-      .months-grid { grid-template-columns: repeat(4,1fr); }
+      .featured-spot {
+        grid-template-columns: 1fr;
+      }
+
+      .feat-img {
+        min-height: 280px;
+      }
+
+      .spots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .best-time-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .months-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
     }
+
     @media (max-width: 640px) {
-      .navbar { padding: 0 16px; }
-      .nav-links a { font-size: 0.75rem; padding: 6px 8px; }
-      .sec { padding: 60px 20px; }
-      .spots-grid { grid-template-columns: 1fr; }
-      .moto-callout-cnt { padding: 48px 24px; }
-      .months-grid { grid-template-columns: repeat(3,1fr); }
+      .navbar {
+        padding: 0 16px;
+      }
+
+      .nav-links a {
+        font-size: 0.75rem;
+        padding: 6px 8px;
+      }
+
+      .sec {
+        padding: 60px 20px;
+      }
+
+      .filter-bar {
+        gap: 8px;
+        margin-bottom: 32px;
+      }
+
+      .filter-btn {
+        flex: 1 1 calc(50% - 8px);
+        text-align: center;
+      }
+
+      .feat-body {
+        padding: 28px 20px;
+      }
+
+      .spots-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .best-time-band,
+      .cta-band {
+        padding: 60px 20px;
+      }
+
+      .months-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <!-- ── NAVBAR ── -->
+  <!-- â”€â”€ NAVBAR â”€â”€ -->
   <nav class="navbar">
-    <div class="nav-logo">
-      <img src="images/LOGO.png" alt="SIBUGNGARI" />
+    <a href="index.html" class="nav-logo">
+      <img src="Images/LOGO.png" alt="SIBUGNGARI" />
       <div class="nav-brand"><span class="s">SIBUG</span><span class="n">NGARI</span></div>
-    </div>
+    </a>
+    <!-- Desktop links -->
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="attractions.html" class="active">Attractions</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="contact.html" class="nav-contact">Contact</a>
-      <a href="about.html#motourism">Motourism</a>
+      <a href="about.html">ABOUT</a>
+      <a href="attractions.html">ATTRACTIONS</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="motourism.html" class="moto-anchor">MOTOURISM</a>
     </div>
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
-  <!-- ── PAGE BANNER ── -->
-  <!-- Place your photo as images/attractions-banner.jpg -->
+  <!-- Mobile overlay -->
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- Mobile nav drawer -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="about.html">ABOUT</a>
+    <a href="attractions.html">ATTRACTIONS</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="motourism.html" class="moto-anchor">MOTOURISM</a>
+  </nav>
+
+  <!-- â”€â”€ SPOTS SECTION â”€â”€ -->
+  <!-- PAGE BANNER -->
   <div class="page-banner">
     <div class="banner-fb"></div>
     <div class="banner-ov"></div>
     <div class="banner-cnt">
-      <div class="banner-eyebrow">Things to See &amp; Do</div>
-      <div class="banner-title">Attractions</div>
-      <div class="banner-sub">Explore the best tourist spots Zamboanga Sibugay has to offer</div>
+      <div class="banner-eyebrow">Tourist Spots</div>
+      <div class="banner-title">Places to <span style="color: var(--gold);">Visit</span></div>
+      <div class="banner-sub">Explore the best attractions and hidden gems of Zamboanga Sibugay</div>
     </div>
     <div class="banner-cut"></div>
   </div>
 
-  <!-- ── SPOTS SECTION ── -->
-  <div class="sec">
-    <div class="sec-hdr">
+  <!-- â"€â"€ SPOTS SECTION â"€â"€ -->
+  <div class="sec spots-start">
+    <div class="sec-hdr" style="display: none;">
       <div class="sec-label">Tourist Spots</div>
       <div class="sec-title">Places to Visit</div>
       <div class="sec-line"></div>
     </div>
-
     <!-- Filter bar -->
     <div class="filter-bar">
       <button class="filter-btn active" onclick="filterSpots('all', this)">All</button>
-      <button class="filter-btn" onclick="filterSpots('beach', this)">🏖️ Beach</button>
-      <button class="filter-btn" onclick="filterSpots('nature', this)">🌿 Nature</button>
-      <button class="filter-btn" onclick="filterSpots('heritage', this)">🏛️ Heritage</button>
-      <button class="filter-btn" onclick="filterSpots('culture', this)">⛪ Culture</button>
-      <button class="filter-btn" onclick="filterSpots('ecofarm', this)">🌾 Eco-Farm</button>
+      <button class="filter-btn" onclick="filterSpots('beach', this)">Beach</button>
+      <button class="filter-btn" onclick="filterSpots('nature', this)">Nature</button>
+      <button class="filter-btn" onclick="filterSpots('heritage', this)">Heritage</button>
+      <button class="filter-btn" onclick="filterSpots('culture', this)">Culture</button>
+      <button class="filter-btn" onclick="filterSpots('staycations', this)">Staycations</button>
     </div>
 
     <!-- FEATURED — Buluan Island -->
     <div class="featured-spot" data-cat="beach">
       <div class="feat-img">
-        🏝️
         <img src="Images/Buluan.jpg" alt="Buluan Island" onerror="this.style.display='none'" />
-        <div class="feat-badge">⭐ Top Pick</div>
+        <div class="feat-badge">Top Pick</div>
       </div>
       <div class="feat-body">
-        <div class="feat-tag">🏖️ Beach</div>
+        <div class="feat-tag">Beach</div>
         <div class="feat-name">Buluan Island</div>
-        <div class="feat-loc">📍 Ipil, Zamboanga Sibugay</div>
+        <div class="feat-loc">Ipil, Zamboanga Sibugay</div>
         <div class="feat-desc">
           A pristine island paradise in the Moro Gulf boasting turquoise
           waters and powdery white sand shores. One of Zamboanga Sibugay's
-          most breathtaking crown jewels — ideal for island hopping,
+          most breathtaking crown jewels &mdash; ideal for island hopping,
           snorkeling, and unforgettable sunsets.
         </div>
         <div class="feat-highlights">
-          <span class="feat-tag-sm">🤿 Snorkeling</span>
-          <span class="feat-tag-sm">🚤 Island Hopping</span>
-          <span class="feat-tag-sm">🌅 Sunset Views</span>
-          <span class="feat-tag-sm">📸 Photography</span>
+          <span class="feat-tag-sm">Snorkeling</span>
+          <span class="feat-tag-sm">Island Hopping</span>
+          <span class="feat-tag-sm">Sunset Views</span>
+          <span class="feat-tag-sm">Photography</span>
         </div>
         <a href="contact.html" class="btn-gold">Plan a Visit</a>
       </div>
@@ -355,19 +1136,55 @@
       <!-- Stonehills Farm -->
       <div class="spot-card" data-cat="ecofarm">
         <div class="spot-img" style="background:linear-gradient(135deg,#1a7a4a,#145a35);">
-          🌿
           <img src="images/stonehills.jpg" alt="Stonehills Farm" onerror="this.style.display='none'" />
           <div class="spot-img-overlay"></div>
-          <div class="spot-tag" style="background:rgba(26,122,74,0.85);">🌾 Eco-Farm</div>
-          <div class="spot-moto-tag">⭐ Moto First Stop</div>
+          <div class="spot-tag" style="background:rgba(26,122,74,0.85);">Staycations</div>
+          <div class="spot-moto-tag">Moto First Stop</div>
         </div>
         <div class="spot-body">
-          <div class="spot-loc">📍 Tungawan, Zamboanga Sibugay</div>
+          <div class="spot-loc">Tungawan, Zamboanga Sibugay</div>
           <div class="spot-name">Stonehills Farm</div>
-          <div class="spot-desc">Rolling limestone hills, lush greenery, and fresh mountain air. The top recommended first stop for motourists from Zamboanga City and a perfect outing for families and students.</div>
+          <div class="spot-desc">Rolling limestone hills, lush greenery, and fresh mountain air. The top recommended
+            first stop for motourists from Zamboanga City and a perfect outing for families and students.</div>
           <div class="spot-footer">
-            <div class="spot-ideal">👨‍👩‍👧 Families · 🏍️ Riders · 🎒 Students</div>
-            <a href="motourism.html" class="spot-link">Route →</a>
+            <div class="spot-ideal">Families · Riders · Students</div>
+            <a href="motourism.html" class="spot-link">Route</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jackie's Hotel & Restaurant -->
+      <div class="spot-card" data-cat="staycations">
+        <div class="spot-img" style="background:linear-gradient(135deg,#1a5a7a,#2a8aaa);">
+          <img src="Images/jackies hotel and restaurant.jpg" alt="Jackie's Hotel & Restaurant" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(26,90,122,0.85);">Staycations</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Ipil, Zamboanga Sibugay</div>
+          <div class="spot-name">Jackie's Hotel & Restaurant</div>
+          <div class="spot-desc">Experience modern comfort at Jackie's Hotel and Restaurant. With its sleek multi-story design, inviting outdoor pool, and warm evening ambiance, it is the perfect spot for a relaxing staycation or a convenient stopover while exploring Ipil.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Families · Travelers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stonehill Farms -->
+      <div class="spot-card" data-cat="staycations">
+        <div class="spot-img" style="background:linear-gradient(135deg,#6a5a3a,#9a7a4a);">
+          <img src="Images/Stonehills.jpg" alt="Stonehill Farms" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(106,90,58,0.85);">Staycations</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Makilas, Ipil, Zamboanga Sibugay</div>
+          <div class="spot-name">Stonehill Farms</div>
+          <div class="spot-desc">Take in the breathtaking panoramic views at Stonehill Farms. Perched in the highlands of Makilas, this scenic destination features a rustic wooden viewing deck complete with a native hanging chair. Enjoy the refreshing breeze as you look out over lush green landscapes, a picturesque coastal town, and vibrant blue waters, making it a perfect spot to unwind and capture stunning photos.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Photographers · Nature lovers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
           </div>
         </div>
       </div>
@@ -375,76 +1192,108 @@
       <!-- Naga Falls -->
       <div class="spot-card" data-cat="nature">
         <div class="spot-img" style="background:linear-gradient(135deg,#0d4f6e,#1a7a9a);">
-          💧
           <img src="Images/Dalisay Falls.jpg" alt="Naga Falls" onerror="this.style.display='none'" />
           <div class="spot-img-overlay"></div>
-          <div class="spot-tag" style="background:rgba(13,79,110,0.85);">🌿 Nature</div>
+          <div class="spot-tag" style="background:rgba(13,79,110,0.85);">Nature</div>
         </div>
         <div class="spot-body">
-          <div class="spot-loc">📍 Kipit,Titay, Zamboanga Sibugay</div>
+          <div class="spot-loc">Kipit, Titay, Zamboanga Sibugay</div>
           <div class="spot-name">Dalisay Falls</div>
-          <div class="spot-desc">A stunning mountain waterfall with crystal-clear natural pools — perfect for a refreshing swim after a long ride or a relaxing escape for the whole family.</div>
+          <div class="spot-desc">A stunning mountain waterfall with crystal-clear natural pools &mdash; perfect for a
+            refreshing swim after a long ride or a relaxing escape for the whole family.</div>
           <div class="spot-footer">
-            <div class="spot-ideal">👨‍👩‍👧 Families · 🏍️ Riders</div>
-            <a href="contact.html" class="spot-link">Learn More →</a>
+            <div class="spot-ideal">Families · Riders</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
           </div>
         </div>
       </div>
 
-      <!-- Malangas Coal Mines -->
+      <!-- St. Joseph the Worker Cathedral -->
       <div class="spot-card" data-cat="heritage">
-        <div class="spot-img" style="background:linear-gradient(135deg,#7d4e1c,#b06b2a);">
-          ⛏️
-          <img src="images/malangas.jpg" alt="Malangas Coal Mines" onerror="this.style.display='none'" />
+        <div class="spot-img" style="background:linear-gradient(135deg,#5a3a1c,#8a5a2a);">
+          <img src="Images/Cathedral of Saint Joseph the Worker.jpg" alt="St. Joseph the Worker Cathedral" onerror="this.style.display='none'" />
           <div class="spot-img-overlay"></div>
-          <div class="spot-tag" style="background:rgba(90,50,10,0.85);">🏛️ Heritage</div>
+          <div class="spot-tag" style="background:rgba(90,58,28,0.85);">Heritage</div>
         </div>
         <div class="spot-body">
-          <div class="spot-loc">📍 Malangas, Zamboanga Sibugay</div>
-          <div class="spot-name">Malangas Coal Mines</div>
-          <div class="spot-desc">A historic eco-tourism site blending industrial heritage with tropical scenery. A must-visit for student educational tours, history buffs, and adventurous riders.</div>
+          <div class="spot-loc">Ipil, Zamboanga Sibugay</div>
+          <div class="spot-name">St. Joseph the Worker Cathedral</div>
+          <div class="spot-desc">Find peace and spiritual reflection at the St. Joseph the Worker Cathedral. A striking landmark in the heart of Ipil, this beautiful church features a unique, modern architectural design distinguished by its sweeping blue roof and elegant central spire. Surrounded by lush greenery, it stands as a serene and welcoming spiritual center for both locals and travelers.</div>
           <div class="spot-footer">
-            <div class="spot-ideal">🎒 Students · 🏍️ Riders</div>
-            <a href="contact.html" class="spot-link">Learn More →</a>
+            <div class="spot-ideal">Spiritual seekers · Photographers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
           </div>
         </div>
       </div>
 
-      <!-- Kabasalan Bay -->
-      <div class="spot-card" data-cat="beach">
-        <div class="spot-img" style="background:linear-gradient(135deg,#1a4a7a,#2a6aaa);">
-          🌅
-          <img src="images/kabasalan-bay.jpg" alt="Kabasalan Bay" onerror="this.style.display='none'" />
+      <!-- Rotunda Obelisk -->
+      <div class="spot-card" data-cat="heritage">
+        <div class="spot-img" style="background:linear-gradient(135deg,#4a3a1c,#7a5a2a);">
+          <img src="Images/Rotunda.jpg" alt="Rotunda Obelisk" onerror="this.style.display='none'" />
           <div class="spot-img-overlay"></div>
-          <div class="spot-tag" style="background:rgba(26,74,122,0.85);">🏖️ Beach</div>
-          <div class="spot-moto-tag">⭐ Moto First Stop</div>
+          <div class="spot-tag" style="background:rgba(74,58,28,0.85);">Heritage</div>
         </div>
         <div class="spot-body">
-          <div class="spot-loc">📍 Kabasalan, Zamboanga Sibugay</div>
-          <div class="spot-name">Kabasalan Bay</div>
-          <div class="spot-desc">A stunning bay overlooking the Moro Gulf. The recommended first stop for riders from Pagadian. Famous for sunrise views and fresh morning seafood along the waterfront.</div>
+          <div class="spot-loc">Ipil, Zamboanga Sibugay</div>
+          <div class="spot-name">Rotunda Obelisk</div>
+          <div class="spot-desc">Experience the vibrant energy of Ipil at the Rotunda Obelisk. Serving as a striking central landmark, this beautifully illuminated monument stands at the heart of the bustling town. Surrounded by lively streets, glowing city lights, and the evening hum of local establishments, it is a perfect spot to capture the dynamic nighttime atmosphere of Zamboanga Sibugay's capital.</div>
           <div class="spot-footer">
-            <div class="spot-ideal">🏍️ Riders · 👨‍👩‍👧 Families</div>
-            <a href="motourism.html" class="spot-link">Route →</a>
+            <div class="spot-ideal">Photographers · Night owls</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
           </div>
         </div>
       </div>
 
-      <!-- Ipil Beach -->
-      <div class="spot-card" data-cat="beach">
-        <div class="spot-img" style="background:linear-gradient(135deg,#1565c0,#0d47a1);">
-          🏖️
-          <img src="images/ipil-beach.jpg" alt="Ipil Beach" onerror="this.style.display='none'" />
+      <!-- Garing Garing Boardwalk -->
+      <div class="spot-card" data-cat="heritage">
+        <div class="spot-img" style="background:linear-gradient(135deg,#5a3a1c,#8a5a2a);">
+          <img src="Images/GaringGaring Boardwalk.jpg" alt="Garing Garing Boardwalk" onerror="this.style.display='none'" />
           <div class="spot-img-overlay"></div>
-          <div class="spot-tag" style="background:rgba(21,101,192,0.85);">🏖️ Beach</div>
+          <div class="spot-tag" style="background:rgba(90,58,28,0.85);">Heritage</div>
         </div>
         <div class="spot-body">
-          <div class="spot-loc">📍 Ipil, Zamboanga Sibugay</div>
-          <div class="spot-name">Ipil Beach</div>
-          <div class="spot-desc">A peaceful stretch of white sand along the Moro Gulf, perfect for swimming, sunset watching, and family picnics. Shallow waters make it safe for children.</div>
+          <div class="spot-loc">Ipil, Zamboanga Sibugay</div>
+          <div class="spot-name">Garing Garing Boardwalk</div>
+          <div class="spot-desc">A picturesque wooden boardwalk stretching over the calm waters of Garing Garing. Flanked by mangroves and overlooking distant mountains, colorful outrigger boats, and stilt houses, this serene walkway offers a beautiful and peaceful coastal walk in Ipil.</div>
           <div class="spot-footer">
-            <div class="spot-ideal">👨‍👩‍👧 Families · 🎒 Students</div>
-            <a href="contact.html" class="spot-link">Learn More →</a>
+            <div class="spot-ideal">Families · Photographers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Litayon Island -->
+      <div class="spot-card" data-cat="beach">
+        <div class="spot-img" style="background:linear-gradient(135deg,#1a5a4a,#2a8a6a);">
+          <img src="Images/Litayon Island.jpg" alt="Litayon Island" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(26,90,74,0.85);">Beach</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Alicia, Zamboanga Sibugay</div>
+          <div class="spot-name">Litayon Island</div>
+          <div class="spot-desc">Escape to the pristine shores of Litayon Island. Featuring crystal-clear turquoise waters, a stretch of white sand, and a lush canopy of palm trees, this serene tropical getaway is the perfect destination for island hopping, swimming, and peaceful relaxation.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Beach lovers · Swimmers</div>
+            <a href="attractions.html" class="spot-link">Explore</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Labuyo Beach -->
+      <div class="spot-card" data-cat="beach">
+        <div class="spot-img" style="background:linear-gradient(135deg,#0d7a6a,#1a9a8a);">
+          <img src="Images/Labuyo Beach.jpg" alt="Labuyo Beach" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(13,122,106,0.85);">Beach</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">RT Lim, Zamboanga Sibugay</div>
+          <div class="spot-name">Labuyo Beach</div>
+          <div class="spot-desc">Discover the unique coastal charm of Labuyo Beach. Stroll along the picturesque wooden boardwalk and relax in traditional stilt cottages built directly over the tranquil waters. With sweeping views of the sea, it is a scenic and peaceful retreat perfect for a memorable seaside getaway.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Couples · Families</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
           </div>
         </div>
       </div>
@@ -452,18 +1301,73 @@
       <!-- Cathedral -->
       <div class="spot-card" data-cat="culture">
         <div class="spot-img" style="background:linear-gradient(135deg,#5a2d0c,#8a4a1a);">
-          ⛪
-          <img src="Images/Cathedral of Saint Joseph the Worker.jpg" alt="Cathedral of Saint Joseph the Worker" onerror="this.style.display='none'" />
+          <img src="Images/Cathedral of Saint Joseph the Worker.jpg" alt="Cathedral of Saint Joseph the Worker"
+            onerror="this.style.display='none'" />
           <div class="spot-img-overlay"></div>
-          <div class="spot-tag" style="background:rgba(70,30,8,0.85);">⛪ Culture</div>
+          <div class="spot-tag" style="background:rgba(70,30,8,0.85);">Culture</div>
         </div>
         <div class="spot-body">
-          <div class="spot-loc">📍 Ipil, Zamboanga Sibugay</div>
+          <div class="spot-loc">Ipil, Zamboanga Sibugay</div>
           <div class="spot-name">Cathedral of Saint Joseph the Worker</div>
-          <div class="spot-desc">One of the oldest and most iconic religious landmarks in Ipil — a symbol of faith, community, and the province's deep cultural and colonial heritage.</div>
+          <div class="spot-desc">One of the oldest and most iconic religious landmarks in Ipil &mdash; a symbol of
+            faith, community, and the province's deep cultural and colonial heritage.</div>
           <div class="spot-footer">
-            <div class="spot-ideal">👨‍👩‍👧 Families · 🎒 Students</div>
-            <a href="contact.html" class="spot-link">Learn More →</a>
+            <div class="spot-ideal">Families · Students</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Sibug-Sibug Festival -->
+      <div class="spot-card" data-cat="culture">
+        <div class="spot-img" style="background:linear-gradient(135deg,#d84315,#ff6e40);">
+          <img src="Images/Festivals.jpg" alt="The Sibug-Sibug Festival" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(216,67,21,0.85);">Culture</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Ipil, Zamboanga Sibugay</div>
+          <div class="spot-name">The Sibug-Sibug Festival</div>
+          <div class="spot-desc">Immerse yourself in the vibrant colors and joyful rhythms of the Sibug-Sibug Festival. Celebrated annually in Ipil, this grand street dancing parade showcases the rich cultural heritage and bountiful harvests of Zamboanga Sibugay. Featuring elaborate costumes, lively choreography, and radiant smiles, it is a spectacular cultural experience that brings the province's history and community spirit to life.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Families · Culture enthusiasts</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Subanon People -->
+      <div class="spot-card" data-cat="culture">
+        <div class="spot-img" style="background:linear-gradient(135deg,#d84315,#ff6e40);">
+          <img src="Images/indigenous.jpg" alt="Indigenous" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(216,67,21,0.85);">Culture</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Zamboanga Peninsula</div>
+          <div class="spot-name">Indigenous</div>
+          <div class="spot-desc">Discover the rich cultural heritage of the Subanon people, the indigenous inhabitants of the Zamboanga Peninsula. Often referred to as the "People of the River," they are known for their vibrant traditional woven attire, deep-rooted customs, and harmonious relationship with nature. Engaging with the Subanon community offers a profound, authentic glimpse into the living history and enduring traditions of Mindanao.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Culture enthusiasts · Historians</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subanen Indigenous Craft -->
+      <div class="spot-card" data-cat="culture">
+        <div class="spot-img" style="background:linear-gradient(135deg,#d84315,#ff6e40);">
+          <img src="Images/Subanen Indigenous Crafts.jpg" alt="Subanen Indigenous Craft" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(216,67,21,0.85);">Culture</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Zamboanga Peninsula</div>
+          <div class="spot-name">Subanen Indigenous Craft</div>
+          <div class="spot-desc">Explore the exquisite artistry of Subanen Indigenous Crafts. This vibrant display showcases the rich cultural heritage and meticulous skill of the peninsula's native artisans. From hand-woven baskets and brightly patterned traditional textiles to intricate beadwork and heirloom brass gongs, each piece tells a story of generations of craftsmanship. It is a beautiful opportunity to appreciate indigenous art and support local communities.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Art lovers · Cultural collectors</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
           </div>
         </div>
       </div>
@@ -471,56 +1375,163 @@
       <!-- Zamboanga Sibugay Capitol -->
       <div class="spot-card" data-cat="heritage">
         <div class="spot-img" style="background:linear-gradient(135deg,#37474f,#546e7a);">
-          🏛️
-          <img src="Images/Zamboanga Sibugay Capitol.jpg" alt="Zamboanga Sibugay Capitol" onerror="this.style.display='none'" />
+          <img src="Images/Zamboanga Sibugay Capitol.jpg" alt="Zamboanga Sibugay Capitol"
+            onerror="this.style.display='none'" />
           <div class="spot-img-overlay"></div>
-          <div class="spot-tag" style="background:rgba(40,55,65,0.85);">🏛️ Landmark</div>
+          <div class="spot-tag" style="background:rgba(40,55,65,0.85);">Landmark</div>
         </div>
         <div class="spot-body">
-          <div class="spot-loc">📍 Ipil, Zamboanga Sibugay</div>
+          <div class="spot-loc">Ipil, Zamboanga Sibugay</div>
           <div class="spot-name">Zamboanga Sibugay Capitol</div>
-          <div class="spot-desc">The proud architectural centerpiece of Ipil, representing the province's governance and identity as the seat of provincial power since its founding in 2001.</div>
+          <div class="spot-desc">The proud architectural centerpiece of Ipil, representing the province's governance and
+            identity as the seat of provincial power since its founding in 2001.</div>
           <div class="spot-footer">
-            <div class="spot-ideal">🎒 Students · 🏍️ Riders</div>
-            <a href="contact.html" class="spot-link">Learn More →</a>
+            <div class="spot-ideal">Students · Riders</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
           </div>
         </div>
       </div>
 
-      <!-- Lake Alangan -->
+      <!-- Kabug -->
       <div class="spot-card" data-cat="nature">
         <div class="spot-img" style="background:linear-gradient(135deg,#1b5e20,#2e7d32);">
-          🏞️
-          <img src="images/lake-alangan.jpg" alt="Lake Alangan" onerror="this.style.display='none'" />
+          <img src="Images/Kabug.jpg" alt="Kabug" onerror="this.style.display='none'" />
           <div class="spot-img-overlay"></div>
-          <div class="spot-tag" style="background:rgba(27,94,32,0.85);">🌿 Nature</div>
+          <div class="spot-tag" style="background:rgba(27,94,32,0.85);">Nature</div>
         </div>
         <div class="spot-body">
-          <div class="spot-loc">📍 Alicia, Zamboanga Sibugay</div>
-          <div class="spot-name">Lake Alangan</div>
-          <div class="spot-desc">A serene freshwater lake surrounded by lush hills and forest — a hidden gem for nature lovers, bird watchers, and those seeking peaceful scenery off the beaten path.</div>
+          <div class="spot-loc">Siay, Zamboanga Sibugay</div>
+          <div class="spot-name">Kabug</div>
+          <div class="spot-desc">Witness a breathtaking natural spectacle in the serene wetlands of Siay. As the sun sets and casts a warm, golden glow over the tranquil river and lush mangroves, thousands of kabug (fruit bats) take to the sky. This mesmerizing daily migration offers a truly unforgettable and unique eco-tourism experience.</div>
           <div class="spot-footer">
-            <div class="spot-ideal">🌿 Nature Lovers · 📸 Photographers</div>
-            <a href="contact.html" class="spot-link">Learn More →</a>
+            <div class="spot-ideal">Nature Lovers · Wildlife enthusiasts</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
           </div>
         </div>
       </div>
 
-      <!-- Moro Gulf Coastline -->
+      <!-- Saroc-saroc Beach -->
       <div class="spot-card" data-cat="beach">
-        <div class="spot-img" style="background:linear-gradient(135deg,#006064,#00838f);">
-          🌊
-          <img src="images/moro-gulf.jpg" alt="Moro Gulf" onerror="this.style.display='none'" />
+        <div class="spot-img" style="background:linear-gradient(135deg,#1a7a5a,#2aaa7a);">
+          <img src="Images/Saroc-saroc Beach.jpg" alt="Saroc-saroc Beach" onerror="this.style.display='none'" />
           <div class="spot-img-overlay"></div>
-          <div class="spot-tag" style="background:rgba(0,96,100,0.85);">🌊 Coastline</div>
+          <div class="spot-tag" style="background:rgba(26,122,90,0.85);">Beach</div>
         </div>
         <div class="spot-body">
-          <div class="spot-loc">📍 Zamboanga Sibugay Coast</div>
-          <div class="spot-name">Moro Gulf Coastline</div>
-          <div class="spot-desc">The entire western and southern coast of the province is lined with scenic coves, fishing villages, and sweeping ocean views — a paradise for coastal road trippers and riders.</div>
+          <div class="spot-loc">Ipil South East Diversion Road, Zamboanga Sibugay</div>
+          <div class="spot-name">Saroc-saroc Beach</div>
+          <div class="spot-desc">Find your own slice of tranquility at Saroc-saroc Beach. Tucked away along the diversion road, this quiet coastal retreat features calm blue waters, a peaceful sandy shoreline, and the rustic charm of a tire swing shaded by lush, blooming trees. It is an idyllic spot for a relaxing afternoon escape by the sea.</div>
           <div class="spot-footer">
-            <div class="spot-ideal">🏍️ Riders · 📸 Photographers</div>
-            <a href="motourism.html" class="spot-link">Route →</a>
+            <div class="spot-ideal">Couples · Relaxation</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linguisan Beach -->
+      <div class="spot-card" data-cat="beach">
+        <div class="spot-img" style="background:linear-gradient(135deg,#0d7a6a,#1a9a8a);">
+          <img src="Images/Linguisan beach.jpg" alt="Linguisan Beach" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(13,122,106,0.85);">Beach</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Tungawan, Zamboanga Sibugay</div>
+          <div class="spot-name">Linguisan Beach</div>
+          <div class="spot-desc">Experience the breathtaking coastal beauty of Linguisan Beach. Featuring a stunning contrast of lush green hills, a sweeping sandy shoreline, and vibrant turquoise waters that fade into the deep blue sea, this picturesque destination in Tungawan offers a spectacular setting for swimming, exploring, and coastal road trips.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Swimmers · Photographers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Muyung -->
+      <div class="spot-card" data-cat="beach">
+        <div class="spot-img" style="background:linear-gradient(135deg,#0d7a6a,#1a9a8a);">
+          <img src="Images/Muyong.jpg" alt="Muyung" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(13,122,106,0.85);">Island</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Malangas, Zamboanga Sibugay</div>
+          <div class="spot-name">Muyung</div>
+          <div class="spot-desc">Discover the untouched beauty of Muyung in Malangas. Surrounded by vibrant coral reefs and crystal-clear turquoise waters, this lush tropical island boasts pristine white sand beaches that are perfect for swimming, snorkeling, and peaceful relaxation away from the crowds.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Snorkelers · Nature lovers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pandilusan Island -->
+      <div class="spot-card" data-cat="beach">
+        <div class="spot-img" style="background:linear-gradient(135deg,#0d7a6a,#1a9a8a);">
+          <img src="Images/Pandilusan Island.jpg" alt="Pandilusan Island" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(13,122,106,0.85);">Island</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Payao, Zamboanga Sibugay</div>
+          <div class="spot-name">Pandilusan Island</div>
+          <div class="spot-desc">Experience the secluded charm of Pandilusan Island. This stunning islet features a lush green canopy surrounded by a brilliant white sandbar and crystal-clear turquoise waters. With inviting shores and vibrant surrounding reefs, it is an ideal destination for island hopping, snorkeling, and enjoying a quiet tropical escape.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Snorkelers · Island hoppers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gacbusan Fall -->
+      <div class="spot-card" data-cat="nature">
+        <div class="spot-img" style="background:linear-gradient(135deg,#2a5a1a,#3a8a2a);">
+          <img src="Images/Gacbusan falls.jpg" alt="Gacbusan Fall" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(42,90,26,0.85);">Nature</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Kabasalan, Zamboanga Sibugay</div>
+          <div class="spot-name">Gacbusan Fall</div>
+          <div class="spot-desc">Immerse yourself in the majestic beauty of Gacbusan. This stunning, multi-tiered waterfall is nestled within the lush forests of Kabasalan, offering a serene and refreshing escape into nature's grandeur.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Nature lovers · Hikers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Malagandis Falls -->
+      <div class="spot-card" data-cat="nature">
+        <div class="spot-img" style="background:linear-gradient(135deg,#2a5a1a,#3a8a2a);">
+          <img src="Images/malagandis.jpg" alt="Malagandis Falls" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(42,90,26,0.85);">Nature</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Titay, Zamboanga Sibugay</div>
+          <div class="spot-name">Malagandis Falls</div>
+          <div class="spot-desc">Tucked away in the lush landscapes of Titay, Malagandis Falls is a breathtaking curtain-style waterfall. Its wide, cascading waters flow gently over a rocky ledge into a cool, refreshing basin below. Surrounded by vibrant greenery, it is an idyllic destination for a relaxing nature trip and a rejuvenating swim.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Swimmers · Nature lovers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enchanted Mantaga Waterfalls -->
+      <div class="spot-card" data-cat="nature">
+        <div class="spot-img" style="background:linear-gradient(135deg,#2a5a1a,#3a8a2a);">
+          <img src="Images/Dalisay Falls.jpg" alt="Enchanted Mantaga Waterfalls" onerror="this.style.display='none'" />
+          <div class="spot-img-overlay"></div>
+          <div class="spot-tag" style="background:rgba(42,90,26,0.85);">Nature</div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-loc">Diplahan, Zamboanga Sibugay</div>
+          <div class="spot-name">Enchanted Mantaga Waterfalls</div>
+          <div class="spot-desc">Step into a fairytale at the Enchanted Mantaga Waterfalls. Hidden within the lush, verdant jungles of Diplahan, this majestic waterfall cascades gracefully down a towering rock face into a crystal-clear, emerald-green basin. Its pristine waters and tranquil, untouched surroundings make it the perfect hidden gem for nature lovers seeking a refreshing and magical retreat.</div>
+          <div class="spot-footer">
+            <div class="spot-ideal">Nature lovers · Swimmers</div>
+            <a href="contact.html" class="spot-link">Learn More</a>
           </div>
         </div>
       </div>
@@ -528,53 +1539,79 @@
     </div>
   </div>
 
-  <!-- ── BEST TIME TO VISIT ── -->
+  <!-- ——— BEST TIME TO VISIT ——— -->
   <div class="best-time-band">
     <div class="best-time-inner">
       <div>
         <div class="bt-label">Travel Tips</div>
         <div class="bt-title">Best Time to Visit</div>
-        <div class="bt-desc">Zamboanga Sibugay has a tropical climate. The dry season from December to May offers the best conditions for beaches, riding, and outdoor activities.</div>
+        <div class="bt-desc">Zamboanga Sibugay has a tropical climate. The dry season from December to May offers the
+          best conditions for beaches, riding, and outdoor activities.</div>
       </div>
       <div>
         <div class="months-grid">
-          <div class="month-box"><div class="month-name">Jan</div><div class="month-icon">☀️</div><div class="month-status">Dry</div></div>
-          <div class="month-box peak"><div class="month-name">Feb</div><div class="month-icon">🌟</div><div class="month-status">Best</div></div>
-          <div class="month-box peak"><div class="month-name">Mar</div><div class="month-icon">🌟</div><div class="month-status">Best</div></div>
-          <div class="month-box peak"><div class="month-name">Apr</div><div class="month-icon">🌟</div><div class="month-status">Best</div></div>
-          <div class="month-box"><div class="month-name">May</div><div class="month-icon">⛅</div><div class="month-status">Dry</div></div>
-          <div class="month-box"><div class="month-name">Jun</div><div class="month-icon">🌧️</div><div class="month-status">Rainy</div></div>
-          <div class="month-box"><div class="month-name">Jul</div><div class="month-icon">🌧️</div><div class="month-status">Rainy</div></div>
-          <div class="month-box"><div class="month-name">Aug</div><div class="month-icon">🌧️</div><div class="month-status">Rainy</div></div>
-          <div class="month-box"><div class="month-name">Sep</div><div class="month-icon">🌧️</div><div class="month-status">Rainy</div></div>
-          <div class="month-box"><div class="month-name">Oct</div><div class="month-icon">⛅</div><div class="month-status">Mixed</div></div>
-          <div class="month-box"><div class="month-name">Nov</div><div class="month-icon">☀️</div><div class="month-status">Dry</div></div>
-          <div class="month-box peak"><div class="month-name">Dec</div><div class="month-icon">🌟</div><div class="month-status">Best</div></div>
+          <div class="month-box">
+            <div class="month-name">Jan</div>
+            <div class="month-status">Dry</div>
+          </div>
+          <div class="month-box peak">
+            <div class="month-name">Feb</div>
+            <div class="month-status">Best</div>
+          </div>
+          <div class="month-box peak">
+            <div class="month-name">Mar</div>
+            <div class="month-status">Best</div>
+          </div>
+          <div class="month-box peak">
+            <div class="month-name">Apr</div>
+            <div class="month-status">Best</div>
+          </div>
+          <div class="month-box">
+            <div class="month-name">May</div>
+            <div class="month-status">Dry</div>
+          </div>
+          <div class="month-box">
+            <div class="month-name">Jun</div>
+            <div class="month-status">Rainy</div>
+          </div>
+          <div class="month-box">
+            <div class="month-name">Jul</div>
+            <div class="month-status">Rainy</div>
+          </div>
+          <div class="month-box">
+            <div class="month-name">Aug</div>
+            <div class="month-status">Rainy</div>
+          </div>
+          <div class="month-box">
+            <div class="month-name">Sep</div>
+            <div class="month-status">Rainy</div>
+          </div>
+          <div class="month-box">
+            <div class="month-name">Oct</div>
+            <div class="month-status">Mixed</div>
+          </div>
+          <div class="month-box">
+            <div class="month-name">Nov</div>
+            <div class="month-status">Dry</div>
+          </div>
+          <div class="month-box peak">
+            <div class="month-name">Dec</div>
+            <div class="month-status">Best</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── MOTOURISM CALLOUT ── -->
-  <section class="moto-callout">
-    <div class="moto-fb"></div>
-    <div class="moto-ov"></div>
-    <div class="moto-callout-cnt">
-      <div class="moto-lbl">🏍️ Motourism</div>
-      <div class="moto-title">Plan Your Riding Route</div>
-      <div class="moto-desc">Are you a motourist or riding group visiting the province? Check our dedicated Motourism page for mapped routes, first stop guides, rider tips, and staycation options.</div>
-      <a href="motourism.html" class="btn-teal">Go to Motourism Page →</a>
-    </div>
-  </section>
-
-  <!-- ── CTA ── -->
+  <!-- CTA -->
   <div class="cta-band">
     <div class="cta-title">Plan Your Visit</div>
-    <div class="cta-desc">Want to know more about visiting these amazing places? Send us a message and we'll help you plan your perfect trip!</div>
+    <div class="cta-desc">Want to know more about visiting these amazing places? Send us a message and we'll help you
+      plan your perfect trip!</div>
     <a href="contact.html" class="btn-gold">Contact Us</a>
   </div>
 
-  <!-- ── FOOTER ── -->
+  <!-- â”€â”€ FOOTER â”€â”€ -->
   <footer class="footer">
     <div class="footer-brand"><span class="s">SIBUG</span><span class="n">NGARI</span></div>
     <div class="footer-tag">Discover Zamboanga Sibugay</div>
@@ -582,15 +1619,56 @@
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="attractions.html">Attractions</a>
-      <a href="about.html#motourism">Motourism</a>
+      <a href="motourism.html">Motourism</a>
       <a href="gallery.html">Gallery</a>
       <a href="contact.html">Contact</a>
     </div>
     <div class="footer-copy">&copy; 2026 SIBUGNGARI. All rights reserved.</div>
   </footer>
 
-  <!-- ── FILTER SCRIPT ── -->
+  <!-- â”€â”€ FILTER SCRIPT â”€â”€ -->
   <script>
+    /* â•â• HAMBURGER MENU â•â• */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    const navOverlay = document.getElementById('navOverlay');
+
+    function toggleMenu(open) {
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      navOverlay.classList.toggle('open', open);
+      if (open) {
+        mobileNav.classList.add('open');
+      } else {
+        mobileNav.classList.remove('open');
+      }
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.contains('open');
+      toggleMenu(!isOpen);
+    });
+
+    navOverlay.addEventListener('click', () => toggleMenu(false));
+
+    // Close mobile nav when a link is clicked
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => toggleMenu(false));
+    });
+
+    /* â•â• ACTIVE NAV LINK â•â• */
+    function setActiveNav() {
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href');
+        if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+          link.classList.add('active');
+        }
+      });
+    }
+    setActiveNav();
+
     function filterSpots(cat, btn) {
       // Update active button
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -614,7 +1692,18 @@
         }
       });
     }
+
+    /* NAVBAR SCROLL DETECTION */
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
   </script>
 
 </body>
+
 </html>

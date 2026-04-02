@@ -1,5 +1,11 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   UTILITY: MOTOURISM MIGRATION SCRIPT
+   Description: Moves the "Motourism" feature section from the homepage (index.html)
+                to the About page (about.html) handles CSS, HTML, and JS migration.
+   Author: SibugNgari Development Team
+   ══════════════════════════════════════════════════════════════════════════════ */
 const fs = require('fs');
-const path = 'c:/Users/BLAMEN/OneDrive/Desktop/TourismWebsite/';
+const path = './'; // Path set to current directory for portability
 
 let idx = fs.readFileSync(path + 'index.html', 'utf8');
 let abt = fs.readFileSync(path + 'about.html', 'utf8');

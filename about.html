@@ -21,6 +21,10 @@
       --gray: #f2ede8;
       --text: #1e1209;
       --soft: #6b5444;
+      --teal: #1a9a7a;
+      --teal-lt: #22b890;
+      --nav-h: 64px;
+      --input-bg: #E9DFC6;
     }
 
     *,
@@ -51,92 +55,336 @@
       display: block;
     }
 
-    /* ?? NAVBAR ?? */
+    /* ══ NAVBAR ══ */
     .navbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 999;
-      height: 64px;
+      height: var(--nav-h, 64px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 40px;
-      background: #1a0d05;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+      padding: 0 clamp(16px, 4vw, 40px);
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      box-shadow: none;
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Scrolled state — white navbar */
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
     }
 
     .nav-logo {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
+      min-height: 44px;
     }
 
     .nav-logo img {
-      height: 36px;
-      width: 36px;
+      height: 42px;
+      width: auto;
       object-fit: contain;
-      border-radius: 50%;
+      display: block;
+      border-radius: 0;
     }
 
     .nav-brand {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.5rem;
+      font-family: sans-serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
       font-weight: 700;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      line-height: 1;
+      transition: color 0.4s ease;
     }
 
+    /* Transparent state — white/gold brand text */
     .nav-brand .s {
-      color: var(--gold);
+      color: var(--gold-lt);
+      transition: color 0.4s ease;
     }
 
     .nav-brand .n {
       color: #fff;
+      transition: color 0.4s ease;
     }
 
+    /* Scrolled state — dark brand text */
+    .navbar.scrolled .nav-brand .s {
+      color: var(--gold);
+    }
+
+    .navbar.scrolled .nav-brand .n {
+      color: var(--dark);
+    }
+
+    /* Desktop nav links */
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
     }
 
     .nav-links a {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.6);
-      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 7px 12px;
       border-radius: 6px;
-      transition: all .18s;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      transition: all .3s ease;
+      white-space: nowrap;
+      min-height: 38px;
+      position: relative;
+      z-index: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Scrolled state — dark link text */
+    .navbar.scrolled .nav-links a {
+      color: #555;
+    }
+
+    .nav-links a:not(.moto-anchor)::before {
+      content: '';
+      position: absolute;
+      inset: 4px 6px;
+      border-radius: 999px;
+      background: #d4940a;
+      opacity: 0;
+      transform: scale(.72);
+      transition: transform .22s ease, opacity .22s ease, box-shadow .22s ease;
+      box-shadow: 0 8px 18px rgba(212, 148, 10, .32);
+      z-index: -1;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--gold);
+      color: #fff;
       background: transparent;
     }
 
-    .nav-links a.nav-contact {
-      background: #719E5D;
-      color: #fff;
-      padding: 7px 20px;
-      margin-left: 6px;
-      border-radius: 0;
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    .nav-links a:not(.moto-anchor):hover::before,
+    .nav-links a:not(.moto-anchor).active::before {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    .nav-links a.nav-contact:hover {
-      background: #5c854a;
+    .nav-links a.moto-anchor {
+      padding: 10px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      border: 0;
+      background-color: white;
+      box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: clamp(0.72rem, 1.1vw, 0.8rem);
+      font-weight: 600;
+      color: var(--text);
+      margin-left: 8px;
+      transition: all 0.5s ease;
+    }
+
+    .nav-links a.moto-anchor:hover {
+      letter-spacing: 3px;
+      background-color: var(--gold, #d4940a);
       color: #fff;
+      box-shadow: rgba(212, 148, 10, 0.45) 0px 7px 29px 0px;
+    }
+
+    .nav-links a.moto-anchor:active {
+      letter-spacing: 3px;
+      background-color: var(--gold, #d4940a);
+      color: #fff;
+      box-shadow: rgba(212, 148, 10, 0) 0px 0px 0px 0px;
+      transform: translateY(4px);
+      transition: 100ms;
+    }
+
+    /* Hamburger button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+      border-radius: 6px;
+      transition: background .18s;
+    }
+
+    .hamburger:hover {
+      background: var(--gray);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s, background .4s ease;
+      transform-origin: center;
+    }
+
+    .navbar.scrolled .hamburger span {
+      background: var(--text);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h, 64px);
+      left: 0;
+      right: 0;
+      z-index: 998;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      flex-direction: column;
+      padding: 16px;
+      gap: 4px;
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: transform .25s, opacity .25s;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      transition: background .18s;
+      position: relative;
+      z-index: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .mobile-nav a:not(.moto-anchor)::before {
+      content: '';
+      position: absolute;
+      inset: 6px 10px;
+      border-radius: 999px;
+      background: #d4940a;
+      opacity: 0;
+      transform: scale(.82);
+      transition: transform .22s ease, opacity .22s ease, box-shadow .22s ease;
+      box-shadow: 0 8px 18px rgba(212, 148, 10, .28);
+      z-index: -1;
+    }
+
+    .mobile-nav a:hover,
+    .mobile-nav a.active {
+      background: transparent;
+      color: #fff;
+    }
+
+    .mobile-nav a:not(.moto-anchor):hover::before,
+    .mobile-nav a:not(.moto-anchor).active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mobile-nav a.moto-anchor {
+      padding: 12px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      background-color: white;
+      box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 6px;
+      text-align: center;
+      transition: all 0.5s ease;
+    }
+
+    .mobile-nav a.moto-anchor:hover {
+      letter-spacing: 3px;
+      background-color: var(--gold, #d4940a);
+      color: #fff;
+      box-shadow: rgba(212, 148, 10, 0.45) 0px 7px 29px 0px;
+    }
+
+    .mobile-nav a.moto-anchor:active {
+      letter-spacing: 3px;
+      background-color: var(--gold, #d4940a);
+      color: #fff;
+      box-shadow: rgba(212, 148, 10, 0) 0px 0px 0px 0px;
+      transform: translateY(4px);
+      transition: 100ms;
+    }
+
+    /* Overlay when mobile menu open */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 997;
+      background: rgba(0, 0, 0, .3);
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-overlay.open {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
     }
 
     /* ?? PAGE BANNER ?? */
     .page-banner {
       position: relative;
       height: 420px;
-      margin-top: 64px;
+      margin-top: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -159,7 +407,7 @@
     .banner-cnt {
       position: relative;
       z-index: 2;
-      padding: 0 24px;
+      padding: 64px 24px 0;
     }
 
     .banner-eyebrow {
@@ -416,91 +664,307 @@
       background: var(--cream);
     }
 
-    .timeline {
+    .history-band {
       position: relative;
-      max-width: 860px;
-      margin: 0 auto;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(240, 180, 41, .24), transparent 22%),
+        radial-gradient(circle at 88% 10%, rgba(255, 255, 255, .11), transparent 18%),
+        radial-gradient(circle at 50% 82%, rgba(201, 113, 42, .18), transparent 28%),
+        linear-gradient(140deg, #130905 0%, #261109 38%, #3f1d0e 72%, #1d0b04 100%);
     }
 
-    .timeline::before {
+    .history-band::before,
+    .history-band::after {
+      content: '';
+      position: absolute;
+      width: 320px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(10px);
+      opacity: .8;
+    }
+
+    .history-band::before {
+      top: -120px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(255, 215, 143, .28) 0%, rgba(255, 215, 143, 0) 70%);
+    }
+
+    .history-band::after {
+      right: -120px;
+      bottom: -140px;
+      background: radial-gradient(circle, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 72%);
+    }
+
+    .history-band .sec {
+      position: relative;
+      z-index: 1;
+    }
+
+    .history-band .sec-label {
+      color: rgba(255, 233, 184, .92);
+      letter-spacing: .24em;
+    }
+
+    .history-band .sec-title {
+      color: #fffdf9;
+      text-shadow: 0 10px 32px rgba(0, 0, 0, .24);
+    }
+
+    .history-band .sec-line {
+      background: linear-gradient(to right, rgba(255, 225, 153, .9), rgba(255, 255, 255, .85));
+      box-shadow: 0 0 22px rgba(255, 214, 109, .24);
+    }
+
+    .history-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 40px 12px;
+    }
+
+    .history-shell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 40px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+      border: 1px solid rgba(255, 255, 255, .08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+      pointer-events: none;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 0 8px;
+    }
+
+    .timeline::before,
+    .timeline::after {
       content: '';
       position: absolute;
       left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .timeline::before {
       top: 0;
       bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-      transform: translateX(-50%);
+      width: 1px;
+      background: linear-gradient(to bottom,
+          rgba(255, 226, 158, .1),
+          rgba(255, 214, 109, .95) 18%,
+          rgba(255, 196, 77, .52) 58%,
+          rgba(255, 226, 158, .08));
+      box-shadow: 0 0 18px rgba(255, 196, 77, .34);
+    }
+
+    .timeline::after {
+      top: 0;
+      bottom: 0;
+      width: 16px;
+      background: linear-gradient(to bottom, rgba(255, 206, 92, .16), rgba(255, 206, 92, 0));
+      filter: blur(16px);
+      opacity: .72;
     }
 
     .tl-item {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 48px;
-      align-items: start;
+      gap: clamp(40px, 8vw, 120px);
+      margin-bottom: 60px;
+      align-items: center;
       position: relative;
+      padding-bottom: 60px;
     }
 
-    .tl-item:nth-child(even) .tl-content {
-      grid-column: 1;
-      order: -1;
-      text-align: right;
+    .tl-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
     }
 
     .tl-item:nth-child(even) .tl-year-col {
-      grid-column: 2;
+      order: 2;
+    }
+
+    .tl-item:nth-child(even) .tl-content {
+      order: 1;
+      text-align: right;
+    }
+
+    .tl-item:nth-child(odd) .tl-year-col {
       order: 1;
     }
 
-    /* Center dot */
+    .tl-item:nth-child(odd) .tl-content {
+      order: 2;
+    }
+
+    .tl-year-col,
+    .tl-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tl-year-col {
+      padding: 0;
+      background: none;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .tl-year-col::before {
+      display: none;
+    }
+
     .tl-dot {
       position: absolute;
       left: 50%;
-      top: 6px;
-      width: 14px;
-      height: 14px;
+      top: 0;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      background: var(--gold);
-      border: 3px solid #fff;
-      box-shadow: 0 0 0 3px var(--gold);
+      background: #f0b429;
+      border: 3px solid rgba(255, 255, 255, 1);
+      box-shadow: 0 0 16px rgba(240, 180, 41, .6);
       transform: translateX(-50%);
+      z-index: 3;
     }
 
     .tl-year {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.4rem;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
       font-weight: 700;
-      color: var(--brown);
-      margin-bottom: 4px;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, .3);
     }
 
     .tl-era {
       font-size: 0.75rem;
-      color: var(--soft);
+      color: rgba(255, 255, 255, .75);
       text-transform: uppercase;
-      letter-spacing: .1em;
+      letter-spacing: .15em;
+      font-weight: 600;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .2);
     }
 
     .tl-card {
-      background: #fff;
-      border-radius: 10px;
-      padding: 22px 24px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, .07);
-      border-top: 3px solid var(--gold);
+      position: relative;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      overflow: visible;
+      transition: none;
+    }
+
+    .tl-card::before,
+    .tl-card::after {
+      display: none;
+    }
+
+    .tl-card-meta {
+      display: none;
     }
 
     .tl-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
       font-weight: 700;
-      color: var(--text);
-      font-size: 0.98rem;
-      margin-bottom: 8px;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.2;
     }
 
     .tl-card-text {
-      font-size: 0.87rem;
-      color: var(--soft);
+      font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+      color: rgba(255, 255, 255, .8);
       line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .tl-card-features {
+      display: none;
+    }
+
+    .tl-card-meta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tl-card-chip,
+    .tl-feature-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .16);
+      color: rgba(255, 244, 219, .88);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+    }
+
+    .tl-card-chip {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+
+    .tl-card-signal {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff4cf 0%, #f0b429 72%);
+      box-shadow: 0 0 18px rgba(240, 180, 41, .6);
+      flex: 0 0 auto;
+    }
+
+    .tl-card-title {
+      position: relative;
+      font-weight: 700;
+      color: #fffdf7;
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .tl-card-text {
+      position: relative;
+      font-size: 0.92rem;
+      color: rgba(255, 247, 232, .82);
+      line-height: 1.78;
+    }
+
+    .tl-card-features {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tl-feature-pill {
+      font-size: 0.74rem;
+      color: rgba(255, 248, 227, .86);
     }
 
     /* ?? CULTURE GRID ?? */
@@ -514,13 +978,14 @@
       background: #fff;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
-      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: transform .28s ease, box-shadow .28s ease, filter .28s ease;
     }
 
     .culture-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, .13);
+      transform: translateY(-10px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.18);
+      filter: saturate(1.02);
     }
 
     .culture-img {
@@ -545,9 +1010,8 @@
       padding: 22px;
     }
 
-    .culture-icon {
-      font-size: 2rem;
-      margin-bottom: 10px;
+    .culture-body .culture-icon {
+      display: none;
     }
 
     .culture-title {
@@ -570,7 +1034,7 @@
       min-height: 380px;
       display: flex;
       align-items: center;
-      background: <img src="TourismWeb/ images/Buluan.jpg" center center / cover no-repeat;
+      background: url('Images/Buluan.jpg') center center / cover no-repeat;
     }
 
     .mission-fb {
@@ -1236,14 +1700,25 @@
         gap: 36px;
       }
 
+      .history-shell {
+        padding: 8px 20px 12px;
+      }
+
       .timeline::before {
-        left: 20px;
+        left: 24px;
+        transform: none;
+      }
+
+      .timeline::after {
+        left: 24px;
+        transform: none;
       }
 
       .tl-item {
         grid-template-columns: 1fr;
-        padding-left: 48px;
-        gap: 12px;
+        padding-left: 58px;
+        gap: 14px;
+        margin-bottom: 28px;
       }
 
       .tl-item:nth-child(even) .tl-content {
@@ -1257,8 +1732,23 @@
         order: -1;
       }
 
+      .tl-year-col,
+      .tl-card {
+        border-radius: 26px;
+      }
+
+      .tl-year-col {
+        padding: 20px 22px;
+      }
+
+      .tl-card {
+        padding: 20px 22px;
+      }
+
       .tl-dot {
-        left: 20px;
+        left: 24px;
+        top: 28px;
+        transform: translate(-50%, 0);
       }
     }
 
@@ -1280,12 +1770,67 @@
         padding: 60px 20px;
       }
 
+      .history-shell {
+        padding: 6px 8px 0;
+      }
+
       .culture-grid {
         grid-template-columns: 1fr;
       }
 
       .mission-cnt {
         padding: 48px 20px;
+      }
+
+      .page-banner {
+        height: 360px;
+      }
+
+      .mission-logo-wrap {
+        width: 120px;
+        height: 120px;
+      }
+
+      .tl-item {
+        padding-left: 50px;
+      }
+
+      .timeline::before,
+      .timeline::after,
+      .tl-dot {
+        left: 18px;
+      }
+
+      .tl-year-col,
+      .tl-card {
+        border-radius: 24px;
+      }
+
+      .tl-year-col {
+        padding: 18px 18px;
+      }
+
+      .tl-card {
+        padding: 18px 18px 17px;
+      }
+
+      .tl-card-meta,
+      .tl-card-features,
+      .tl-item:nth-child(even) .tl-card-meta,
+      .tl-item:nth-child(even) .tl-card-features {
+        justify-content: flex-start;
+      }
+
+      .tl-year {
+        font-size: 1.35rem;
+      }
+
+      .tl-card-title {
+        font-size: 1rem;
+      }
+
+      .tl-card-text {
+        font-size: 0.88rem;
       }
     }
   </style>
@@ -1295,18 +1840,34 @@
 
   <!-- ?? NAVBAR ?? -->
   <nav class="navbar">
-    <div class="nav-logo">
+    <a href="index.html" class="nav-logo">
       <img src="Images/LOGO.png" alt="SIBUGNGARI" />
       <div class="nav-brand"><span class="s">SIBUG</span><span class="n">NGARI</span></div>
-    </div>
+    </a>
+    <!-- Desktop links -->
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html" class="active">About</a>
-      <a href="attractions.html">Attractions</a>
-      <a href="motourism.html" class="moto">??? Motourism</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="contact.html">Contact</a>
+      <a href="about.html">ABOUT</a>
+      <a href="attractions.html">ATTRACTIONS</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="motourism.html" class="moto-anchor">MOTOURISM</a>
     </div>
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- Mobile nav drawer -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="about.html">ABOUT</a>
+    <a href="attractions.html">ATTRACTIONS</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="motourism.html" class="moto-anchor">MOTOURISM</a>
   </nav>
 
   <!-- ?? PAGE BANNER ?? -->
@@ -1316,7 +1877,8 @@
     <div class="banner-ov"></div>
     <div class="banner-cnt">
       <div class="banner-eyebrow">Get to Know Us</div>
-      <div class="banner-title">About Zamboanga Sibugay</div>
+      <div class="banner-title">About <span style="color: var(--gold);">Zamboanga</span> <span
+          style="color: var(--gold);">Sibugay</span></div>
       <div class="banner-sub">A land of rich culture, breathtaking nature, and proud heritage</div>
     </div>
     <div class="banner-cut"></div>
@@ -1326,30 +1888,24 @@
   <div class="sec">
     <div class="about-intro">
       <div class="about-img-box">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1009149.72221379!2d122.18128549999999!3d7.809328249999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32517e3f8ec4c0cf%3A0xe549cd97c5cb1a1!2sZamboanga%20Sibugay!5e0!3m2!1sen!2sph!4v1710000000000!5m2!1sen!2sph" width="100%" height="100%" style="border:0; position:absolute; inset:0; z-index:10;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1009149.72221379!2d122.18128549999999!3d7.809328249999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32517e3f8ec4c0cf%3A0xe549cd97c5cb1a1!2sZamboanga%20Sibugay!5e0!3m2!1sen!2sph!4v1710000000000!5m2!1sen!2sph"
+          width="100%" height="100%" style="border:0; position:absolute; inset:0; z-index:10;" allowfullscreen=""
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <div class="about-text-col">
         <div class="about-badge">Our Province</div>
-        <div class="about-heading">Zamboanga Sibugay</div>
+        <div class="about-heading"><span style="color: var(--gold);">Zamboanga</span> <span
+            style="color: var(--dark);">Sibugay</span></div>
         <div class="about-body">
-          Zamboanga Sibugay is a province located in the Zamboanga Peninsula
-          region of Mindanao, Philippines. It was officially created in 2001
-          from the former Zamboanga del Sur through Republic Act 8973.
+          Zamboanga Sibugay is a province in the Philippines located in the Zamboanga Peninsula region in Mindanao. Its capital and largest town is Ipil, and it borders Zamboanga del Norte to the north, Zamboanga del Sur to the east, and Zamboanga City to the southwest.
         </div>
         <div class="about-body">
-          The province is bordered by Zamboanga del Norte to the north,
-          Zamboanga del Sur to the east, and the Moro Gulf to the south and
-          west. With a land area of approximately 3,636 square kilometers,
-          it is home to a diverse and culturally rich population.
-        </div>
-        <div class="about-body">
-          Indigenous Subanen communities, Christian settlers, and Muslim groups
-          coexist in harmony, contributing to the province's vibrant
-          multicultural identity.
+          The province is known for its natural wonders, distinct landmarks, and other hidden gems. It is home to the Zamboanga Sibugay Provincial Capitol, the 10-story Rotunda Obelisk, and various waterfalls. Zamboanga Sibugay is also recognized for its abundance of calamansi sites and offers a variety of activities for tourists, including island-hopping and exploring waterfalls.
         </div>
         <div class="stats-row">
           <div class="stat-box">
-            <div class="stat-number">3,636</div>
+            <div class="stat-number">3,481.28</div>
             <div class="stat-label">sq. km Area</div>
           </div>
           <div class="stat-box">
@@ -1365,84 +1921,7 @@
     </div>
   </div>
 
-  <!-- ?? HISTORY TIMELINE ?? -->
-  <div class="sec-full bg-cream">
-    <div class="sec" style="padding-top:0;padding-bottom:0;">
-      <div class="sec-hdr">
-        <div class="sec-label">Our Story</div>
-        <div class="sec-title">History of the Province</div>
-        <div class="sec-line"></div>
-      </div>
-    </div>
-    <div style="max-width:1200px;margin:0 auto;padding:0 40px;">
-      <div class="timeline">
 
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-year-col">
-            <div class="tl-year">Pre-Colonial</div>
-            <div class="tl-era">Before 1500s</div>
-          </div>
-          <div class="tl-content">
-            <div class="tl-card">
-              <div class="tl-card-title">The Subanen People</div>
-              <div class="tl-card-text">The land now known as Zamboanga Sibugay was originally inhabited by the
-                indigenous Subanen people, who developed their own rich culture, traditions, and governance long before
-                outside contact.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-year-col">
-            <div class="tl-year">Spanish Era</div>
-            <div class="tl-era">1500s – 1898</div>
-          </div>
-          <div class="tl-content">
-            <div class="tl-card">
-              <div class="tl-card-title">Colonial Influence</div>
-              <div class="tl-card-text">During Spanish rule, the region became part of the broader Zamboanga territory.
-                Spanish missionaries influenced coastal communities while indigenous groups maintained their distinct
-                identities inland.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-year-col">
-            <div class="tl-year">American Era</div>
-            <div class="tl-era">1898 – 1946</div>
-          </div>
-          <div class="tl-content">
-            <div class="tl-card">
-              <div class="tl-card-title">Settlement & Growth</div>
-              <div class="tl-card-text">Under American administration, the area was incorporated into Zamboanga
-                province. Christian migrants from the Visayas and Luzon began settling, shaping its demographic and
-                cultural landscape.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-year-col">
-            <div class="tl-year">2001</div>
-            <div class="tl-era">Republic Act 8973</div>
-          </div>
-          <div class="tl-content">
-            <div class="tl-card">
-              <div class="tl-card-title">A Province is Born</div>
-              <div class="tl-card-text">Zamboanga Sibugay was officially established as a separate province on November
-                7, 2001. Ipil was designated as the provincial capital, marking a new chapter for its people.</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
 
   <!-- ?? CULTURE & HERITAGE ?? -->
   <div class="sec">
@@ -1460,14 +1939,13 @@
         <div class="culture-body">
           <div class="culture-icon">🎉</div>
           <div class="culture-title">Festivals</div>
-          <div class="culture-text">Colorful festivals showcase the province's indigenous roots and diverse cultural
-            influences, drawing visitors from across the region throughout the year.</div>
+          <div class="culture-text">Sibug-Sibug Festival is a cultural festival and founding anniversary in the province of Zamboanga Sibugay, Philippines every February 24. It also coincides with the Festival of Lights. A week-long fest, activities take place in Ipil, the capital of the province.</div>
         </div>
       </div>
 
       <div class="culture-card">
         <div class="culture-img" style="background:linear-gradient(135deg,#1a5a2a,#2a8a4a);">
-          <img src="images/indigenous-arts.jpg" alt="Indigenous Arts" onerror="this.style.display='none'" />
+          <img src="Images/indigenous.jpg" alt="Indigenous Arts" onerror="this.style.display='none'" />
         </div>
         <div class="culture-body">
           <div class="culture-icon">🎨</div>
@@ -1479,12 +1957,12 @@
 
       <div class="culture-card">
         <div class="culture-img" style="background:linear-gradient(135deg,#1a3a7a,#2a5aaa);">
-          <img src="images/community.jpg" alt="Community" onerror="this.style.display='none'" />
+          <img src="Images/Subanen Indigenous Crafts.jpg" alt="Local Indigenous Craft" onerror="this.style.display='none'" />
         </div>
         <div class="culture-body">
-          <div class="culture-icon">🤝</div>
-          <div class="culture-title">Diverse Communities</div>
-          <div class="culture-text">Christians, Muslims, and indigenous peoples coexist peacefully, creating a vibrant
+          <div class="culture-icon">🎨</div>
+          <div class="culture-title">Local Indigenous Craft</div>
+          <div class="culture-text">Indigenous peoples coexist peacefully, creating a vibrant
             multicultural society unique to Zamboanga Sibugay and rooted in mutual respect.</div>
         </div>
       </div>
@@ -1501,7 +1979,7 @@
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="attractions.html">Attractions</a>
-      <a href="#motourism">Motourism</a>
+      <a href="motourism.html">Motourism</a>
       <a href="gallery.html">Gallery</a>
       <a href="contact.html">Contact</a>
     </div>
@@ -1509,6 +1987,57 @@
   </footer>
 
   <script>
+    /* ══ HAMBURGER MENU ══ */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    const navOverlay = document.getElementById('navOverlay');
+
+    function toggleMenu(open) {
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      navOverlay.classList.toggle('open', open);
+      if (open) {
+        mobileNav.classList.add('open');
+      } else {
+        mobileNav.classList.remove('open');
+      }
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.contains('open');
+      toggleMenu(!isOpen);
+    });
+
+    navOverlay.addEventListener('click', () => toggleMenu(false));
+
+    // Close mobile nav when a link is clicked
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => toggleMenu(false));
+    });
+
+    /* ══ ACTIVE NAV LINK ══ */
+    function setActiveNav() {
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href');
+        if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+          link.classList.add('active');
+        }
+      });
+    }
+    setActiveNav();
+
+    /* ══ NAVBAR SCROLL EFFECT ══ */
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
     function switchRoute(id, btn) {
       document.querySelectorAll('.rtab').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.route-panel').forEach(p => p.classList.remove('active'));
